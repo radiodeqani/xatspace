@@ -1,89 +1,241 @@
-<!DOCTYPE html>
-<html class='page font-Roboto' lang='en'>
-    <head> 
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name='viewport' />
-        <meta charset='utf-8' />
-        <meta http-equiv='Content-Type' content='text/html; charset=utf-8' />
-        <link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.4/tailwind.min.css' />
-        <link rel='stylesheet' href='./styles/007.css' />
-        <link rel="shortcut icon" href="https://emojipedia-us.s3.dualstack.us-west-1.amazonaws.com/thumbs/120/apple/325/upside-down-face_1f643.png" type="image/x-icon">
-        <title>{user name}</title>
-    </head>
-    
-    <body style='padding: 0rem;'>
-        <div class='top-padding'>
-            <div class='pfp-flex'>
-                <div class='md:w-1/2 w-screen text-margin'>
-                    <text class='name'>{Name}</text>
-                    <p class='sub-text'>
-                        <br /><br />
-                        <a>
-                            <div class='card2'>
-                                <div style='display: flex;'>
-                                    <img src='https://emojipedia-us.s3.dualstack.us-west-1.amazonaws.com/thumbs/120/apple/325/anger-symbol_1f4a2.png' class='card-img' draggable=false>
-                                    <span class='card-title'>Lorem ipsum</span>
-                                </div>
-                                <p class='card-desc'>
-                                    Lorem ipsum dolor sit, amet consectetur adipisicing elit. Suscipit perspiciatis, eum amet veritatis vel velit. Et molestias dignissimos reiciendis nam molestiae saepe! Animi reiciendis adipisci, incidunt veritatis atque quis ex.
-                                </p>
-                            </div>
-                        </a>
-                    </p>
-                </div>
-                <a class='pfp'>
-                    <img src="https://img.xatblog.net/image/bjhcMtuS1g.png" class="user-img overflow-hidden w-64 mx-auto">
-                </a>
-            </div>
-        </div>
-        <div class="list">
-            <!-- Link 1 -->
-            <a>
-                <div class='card' onclick='window.open("https://xat.com")'>
-                    <div style='display: flex;'>
-                        <img src='https://emojipedia-us.s3.dualstack.us-west-1.amazonaws.com/thumbs/120/apple/325/anger-symbol_1f4a2.png' class='card-img' draggable=false>
-                        <span class='card-title'>Link 1</span>
-                    </div>
-                    <p class='card-desc'>
-                        Description. Or whatever you want.
-                    </p>
-                    <p class='card-footer'>
-                        Card footer.
-                    </p>
-                </div>
-            </a>
-            <!-- Link 2 -->
-            <a>
-                <div class='card' onclick='window.open("https://xat.com")'>
-                    <div style='display: flex;'>
-                        <img src='https://emojipedia-us.s3.dualstack.us-west-1.amazonaws.com/thumbs/120/apple/325/anger-symbol_1f4a2.png' class='card-img' draggable=false>
-                        <span class='card-title'>Link 2</span>
-                    </div>
-                    <p class='card-desc'>
-                        Description. Or whatever you want.
-                    </p>
-                    <p class='card-footer'>
-                        Card footer.
-                    </p>
-                </div>
-            </a>
-            <!-- xatRadio -->
-            <a>
-                <div class='card' onclick='window.open("https://xat.com")'>
-                    <div style='display: flex;'>
-                        <img src='https://emojipedia-us.s3.dualstack.us-west-1.amazonaws.com/thumbs/120/apple/325/anger-symbol_1f4a2.png' class='card-img' draggable=false>
-                        <span class='card-title'>Link 3</span>
-                    </div>
-                    <p class='card-desc'>
-                        Description. Or whatever you want.
-                    </p>
-                    <p class='card-footer'>
-                        Card footer.
-                    </p>
-                </div>
-            </a>
-            <br>
-        </div>
-    </body>
 
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NAKI | RadioDeçani Official</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    color: #f5d477;
+    background:
+        radial-gradient(ellipse at top, #49320c, transparent 55%),
+        linear-gradient(135deg, #050505, #17120a, #050505);
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 12px;
+    border: 1px solid #9c792e;
+    border-radius: 15px;
+    pointer-events: none;
+    box-shadow: inset 0 0 40px #d4af3720;
+}
+
+.brand {
+    font-family: Georgia, serif;
+    font-size: 46px;
+    font-weight: bold;
+    letter-spacing: 6px;
+    color: #ffd76b;
+    text-shadow: 0 0 20px #c99532;
+    animation: glow 4s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 8px #c99532; }
+    to { text-shadow: 0 0 25px #ffd76b; }
+}
+
+.sidebar {
+    position: fixed;
+    top: 15%;
+    width: 18%;
+    max-width: 260px;
+    text-align: center;
+}
+
+.left {
+    left: 2%;
+}
+
+.right {
+    right: 2%;
+}
+
+.card {
+    background: linear-gradient(145deg, #1d1911, #090909);
+    border: 1px solid #8e6d2b;
+    border-radius: 12px;
+    padding: 18px 10px;
+    margin: 20px 0;
+    box-shadow: 0 0 20px #d4af3715;
+}
+
+h2 {
+    font-size: 19px;
+    color: #ffd76b;
+}
+
+p {
+    color: #ded3ba;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.crown {
+    font-size: 44px;
+}
+
+.flags {
+    font-size: 30px;
+    margin: 15px 0;
+}
+
+a {
+    display: block;
+    padding: 12px 5px;
+    margin: 10px 0;
+    color: #f5d477;
+    text-decoration: none;
+    border: 1px solid #8e6d2b;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+a:hover {
+    color: #000;
+    background: #d4af37;
+    box-shadow: 0 0 20px #d4af37;
+}
+
+audio {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.live {
+    color: #ff4545;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.footer {
+    position: fixed;
+    bottom: 25px;
+    left: 2%;
+    width: 18%;
+    text-align: center;
+    font-size: 11px;
+    color: #bca064;
+}
+
+@media (max-width: 1200px) {
+    .sidebar, .footer {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .brand {
+        animation: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar left">
+
+    <div class="crown">♛</div>
+    <div class="brand">NAKI</div>
+
+    <p>
+        MUSIC PRODUCER & DJ<br>
+        AI MUSIC CREATOR
+    </p>
+
+    <div class="flags">🇦🇱 🇽🇰</div>
+
+    <div class="card">
+        <h2>RadioDeçani</h2>
+        <div class="live">● LIVE RADIO</div>
+
+        <audio controls preload="none">
+            <source
+                src="https://mars.streamerr.co/radiodeqani/stream"
+                type="audio/mpeg">
+        </audio>
+
+        <p>Muzikë shqiptare<br>
+        24 orë në ditë</p>
+    </div>
+
+    <div class="card">
+        <h2>🇦🇹 WIEN</h2>
+        <p>🇽🇰 Deçan, Kosovë</p>
+        <p>Çdo këngë një histori<br>
+        Çdo melodi një ndjenjë</p>
+    </div>
+
+</div>
+
+<div class="sidebar right">
+
+    <div class="crown">♛</div>
+    <h2>NAKI OFFICIAL</h2>
+
+    <div class="card">
+
+        <h2>MY OFFICIAL LINKS</h2>
+
+        <a href="https://www.youtube.com/@radiodeqani"
+           target="_blank" rel="noopener">
+           ▶ YouTube
+        </a>
+
+        <a href="https://www.tiktok.com/@radiodeqani"
+           target="_blank" rel="noopener">
+           ♪ TikTok
+        </a>
+
+        <a href="https://www.facebook.com/radiodeqani"
+           target="_blank" rel="noopener">
+           Facebook
+        </a>
+
+        <a href="https://radiodeqani.com"
+           target="_blank" rel="noopener">
+           RadioDeçani
+        </a>
+
+        <a href="https://xat.com/EjaChat"
+           target="_blank" rel="noopener">
+           EjaChat
+        </a>
+
+    </div>
+
+    <div class="card">
+        <h2>🎵 MY MUSIC</h2>
+
+        <a href="https://www.youtube.com/playlist?list=PLpuLkFt2o8hGOmTSaOAFJ_J8lFTxxPvUn"
+           target="_blank" rel="noopener">
+           Official Music Playlist
+        </a>
+
+        <p>Original Music<br>
+        Balkan Beats<br>
+        Romantic Ballads<br>
+        Remixes</p>
+    </div>
+
+</div>
+
+<div class="footer">
+    © 2026 RadioDeçani<br>
+    Të gjitha të drejtat e rezervuara.
+</div>
+
+</body>
 </html>
