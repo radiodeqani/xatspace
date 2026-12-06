@@ -115,8 +115,8 @@ button {cursor:pointer;font:inherit}
 
 .banner {
   position:relative;
-  height:180px;
-  background:#10080a url("assets/banner.webp") center/cover no-repeat;
+  height:clamp(180px, 16vw, 300px);
+  background:#10080a url("assets/banner.webp") center/contain no-repeat;
   border:1px solid #bb7622;
   border-radius:16px;
   box-shadow:0 8px 30px #000b;
@@ -472,6 +472,15 @@ button {cursor:pointer;font:inherit}
     scroll-behavior:auto!important;
   }
 }
+
+.contact-list {display:grid;gap:8px;margin-top:12px}
+.contact-list a {display:flex;align-items:center;gap:12px;padding:9px 11px;border:1px solid #775321;border-radius:10px;background:#170d10;min-width:0}
+.contact-list a:hover,.contact-list a:focus-visible {background:#420b15;border-color:var(--gold)}
+.contact-list .contact-icon {font-size:21px;flex:none;width:26px;text-align:center}
+.contact-list .contact-info {min-width:0;overflow-wrap:anywhere}
+.contact-list strong {display:block;color:var(--lightgold);font-size:13px}
+.contact-list small {display:block;color:#fff2db;font-size:12px}
+
 </style>
 </head>
 
@@ -599,23 +608,14 @@ button {cursor:pointer;font:inherit}
       <h3>✉️ KONTAKT</h3>
     </div>
 
-    <div class="cta-row">
-      <a class="cta"
-         href="https://www.youtube.com/@radiodeqani"
-         target="_blank" rel="noopener">YouTube</a>
-      <a class="cta"
-         href="https://www.tiktok.com/@radiodeqani"
-         target="_blank" rel="noopener">TikTok</a>
-      <a class="cta"
-         href="https://radiodeqani.com"
-         target="_blank" rel="noopener">Web</a>
+    <div class="contact-list">
+      <a href="https://www.youtube.com/@radiodeqani" target="_blank" rel="noopener"><span class="contact-icon" aria-hidden="true">▶</span><span class="contact-info"><strong>YouTube</strong><small>youtube.com/@radiodeqani</small></span></a>
+      <a href="https://www.tiktok.com/@radiodeqani" target="_blank" rel="noopener"><span class="contact-icon" aria-hidden="true">♫</span><span class="contact-info"><strong>TikTok</strong><small>tiktok.com/@radiodeqani</small></span></a>
+      <a href="https://www.facebook.com/radiodeqani" target="_blank" rel="noopener"><span class="contact-icon" aria-hidden="true">f</span><span class="contact-info"><strong>Facebook</strong><small>facebook.com/radiodeqani</small></span></a>
+      <a href="https://radiodeqani.com" target="_blank" rel="noopener"><span class="contact-icon" aria-hidden="true">🌐</span><span class="contact-info"><strong>Web</strong><small>www.radiodeqani.com</small></span></a>
+      <a href="mailto:info@radiodeqani.com"><span class="contact-icon" aria-hidden="true">✉</span><span class="contact-info"><strong>Email</strong><small>info@radiodeqani.com</small></span></a>
+      <a href="tel:+436603210770"><span class="contact-icon" aria-hidden="true">📱</span><span class="contact-info"><strong>Mobil</strong><small>+43 660 3210770</small></span></a>
     </div>
-
-    <p>
-      <a href="mailto:info@radiodeqani.com">
-        info@radiodeqani.com
-      </a>
-    </p>
   </section>
 
 </div>
@@ -876,68 +876,4 @@ function refreshNakiPlaylist(){
     img.loading="lazy";
     img.alt="Kopertina e videos "+(index+1);
 
-    const label=document.createElement("span");
-    label.textContent="▶ Video "+(index+1);
-
-    btn.append(img,label);
-    btn.addEventListener("click",()=>playNakiVideo(index));
-
-    playlistArea.appendChild(btn);
-  });
-
-  markActiveVideo();
-}
-
-function playNakiVideo(index){
-  if(!nakiPlayer || !nakiVideoIds[index]) return;
-
-  nakiPlayer.playVideoAt(index);
-
-  document.getElementById("youtube").scrollIntoView({
-    behavior:"smooth",
-    block:"start"
-  });
-
-  markActiveVideo(index);
-}
-
-function markActiveVideo(forcedIndex){
-  if(!nakiPlayer) return;
-
-  const index=Number.isInteger(forcedIndex)
-    ?forcedIndex
-    :nakiPlayer.getPlaylistIndex();
-
-  playlistArea.querySelectorAll(".video-card")
-    .forEach((btn,i)=>{
-      btn.classList.toggle("active",i===index);
-    });
-}
-
-/* Rifreskim i kufizuar nëse playlist-a ngarkohet me vonesë */
-let playlistAttempts=0;
-
-const playlistCheck=setInterval(()=>{
-  playlistAttempts++;
-  if(nakiVideoIds.length || playlistAttempts>=20){
-    clearInterval(playlistCheck);
-    if(!nakiVideoIds.length){
-      playlistStatus.textContent=
-        "Lista automatike nuk u kthye nga YouTube. " +
-        "Përdor kontrollet e playlistës në player " +
-        "ose butonin e playlistës më poshtë.";
-    }
-    return;
-  }
-  refreshNakiPlaylist();
-},1500);
-
-/* Ngarkimi i YouTube API */
-const ytScript=document.createElement("script");
-ytScript.src="https://www.youtube.com/iframe_api";
-ytScript.async=true;
-document.head.appendChild(ytScript);
-</script>
-
-</body>
-</html>
+    const label=document.createElement("spa
