@@ -1,19 +1,20 @@
-
 <!DOCTYPE html>
 <html lang="sq">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#08070a">
-<title>NAKI | Official Royal Xatspace</title>
+<meta name="description" content="NAKI Official Xatspace - Muzikë, RadioDeçani Live dhe identitet kuq e zi.">
+<title>NAKI | Royal Kuq e Zi</title>
 
 <style>
 :root {
   --bg:#070609;
-  --panel:#0e0e12;
+  --panel:#0c0b0e;
   --gold:#d3a44d;
   --lightgold:#ffe0a0;
-  --line:#8d652e;
+  --red:#eb192b;
+  --line:#775321;
   --muted:#c5b9aa;
 }
 
@@ -22,20 +23,24 @@ html {scroll-behavior:smooth}
 
 body {
   margin:0;
-  background:#070609;
+  background:var(--bg);
   color:#fff2db;
   font:15px/1.55 Arial,Helvetica,sans-serif;
 }
 
-a {
-  color:inherit;
-  text-decoration:none;
+body::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 65% 0,#61030d77,transparent 49%),
+    linear-gradient(135deg,#24030855,#060508 50%,#27040b44);
+  z-index:-1;
 }
 
-button {
-  cursor:pointer;
-  font:inherit;
-}
+a {color:inherit;text-decoration:none}
+button {cursor:pointer;font:inherit}
 
 .shell {
   display:grid;
@@ -54,44 +59,19 @@ button {
   flex-direction:column;
   align-items:center;
   gap:16px;
-  background:linear-gradient(180deg,#190708,#070709);
+  background:linear-gradient(180deg,#140607,#070709);
   border-right:1px solid var(--line);
-}
-
-.identity {
-  text-align:center;
 }
 
 .crest {
   width:145px;
   height:150px;
   object-fit:cover;
-  border:2px solid var(--gold);
   border-radius:20px;
-  box-shadow:0 0 15px #d3a44d66;
+  filter:drop-shadow(0 0 12px #aa430c55);
 }
 
-.artist-name {
-  font-size:25px;
-  font-weight:bold;
-  color:var(--lightgold);
-}
-
-.artist-job {
-  color:var(--gold);
-  font-size:12px;
-}
-
-.artist-ai {
-  color:var(--muted);
-  font-size:11px;
-}
-
-.nav {
-  display:grid;
-  gap:8px;
-  width:100%;
-}
+.nav {display:grid;gap:8px;width:100%}
 
 .nav a {
   display:flex;
@@ -104,11 +84,10 @@ button {
   transition:.2s;
 }
 
-.nav a span {
-  font-size:20px;
-}
+.nav a span {font-size:20px}
 
-.nav a:hover {
+.nav a:hover,
+.nav a:focus-visible {
   background:#4d0c12;
   border-color:#f3ad47;
   box-shadow:0 0 12px #ff233c55;
@@ -134,19 +113,21 @@ button {
 }
 
 .banner {
-  background:#10080a;
+  position:relative;
+  height:clamp(150px,15vw,260px);
+  background:#10080a url("assets/banner.webp") center/contain no-repeat;
   border:1px solid #bb7622;
   border-radius:16px;
-  overflow:hidden;
   box-shadow:0 8px 30px #000b;
+  overflow:hidden;
 }
 
-.banner img {
-  display:block;
-  width:100%;
-  height:auto;
-  object-fit:contain;
-  object-position:center;
+.sr-only {
+  position:absolute;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
 }
 
 .grid {
@@ -159,8 +140,8 @@ button {
 .panel {
   min-width:0;
   padding:17px;
-  background:linear-gradient(170deg,#101015,#09090d);
-  border:1px solid var(--line);
+  background:linear-gradient(170deg,#0e0e12f7,#09090dfb);
+  border:1px solid #8d652e;
   border-radius:15px;
   box-shadow:0 8px 30px #000b;
 }
@@ -183,15 +164,9 @@ button {
 
 .panel h2 {font-size:22px}
 .panel h3 {font-size:18px}
+.panel-title small {color:var(--lightgold);font-style:italic}
 
-.panel-title small {
-  color:var(--lightgold);
-  font-style:italic;
-}
-
-.tracks {
-  display:grid;
-}
+.tracks {display:grid}
 
 .track {
   display:grid;
@@ -202,9 +177,7 @@ button {
   border-bottom:1px solid #56422266;
 }
 
-.track:last-child {
-  border-bottom:0;
-}
+.track:last-child {border-bottom:0}
 
 .art {
   height:56px;
@@ -217,14 +190,8 @@ button {
   background:radial-gradient(circle at 30% 20%,#b62335,#250b13 75%);
 }
 
-.track strong {
-  display:block;
-  font-size:15px;
-}
-
-.track small {
-  color:var(--muted);
-}
+.track strong {display:block;font-size:15px}
+.track small {color:var(--muted)}
 
 .wave {
   display:flex;
@@ -269,58 +236,19 @@ button {
   align-content:start;
 }
 
-.music-feature {
-  text-align:center;
-}
+.music-feature {text-align:center}
 
 .eagle-art {
   display:block;
   width:100%;
-  height:auto;
-  object-fit:contain;
+  aspect-ratio:1.9/1;
+  object-fit:cover;
   border:1px solid #754317;
   border-radius:12px;
 }
 
 .music-feature .play-btn {
   margin:13px 0 2px;
-}
-
-.contact-list {
-  display:grid;
-  gap:8px;
-  margin-top:14px;
-}
-
-.contact-item {
-  display:flex;
-  align-items:flex-start;
-  gap:10px;
-  padding:10px;
-  border:1px solid #65451e;
-  border-radius:9px;
-  background:#150c0f;
-  overflow-wrap:anywhere;
-}
-
-.contact-item:hover {
-  border-color:#d3a44d;
-  background:#2d1015;
-}
-
-.contact-icon {
-  font-size:21px;
-}
-
-.contact-item strong {
-  display:block;
-  color:#ffe0a0;
-  font-size:13px;
-}
-
-.contact-item small {
-  color:#e6d9c6;
-  font-size:12px;
 }
 
 .bottom {
@@ -330,13 +258,9 @@ button {
   margin-top:15px;
 }
 
-.radio-section {
-  text-align:center;
-}
-
-.radio-icon {
-  font-size:42px;
-}
+.radio-section {text-align:center}
+.radio-icon {font-size:42px}
+.radio-section h3 {margin:6px}
 
 .radio-section audio {
   display:block;
@@ -371,15 +295,10 @@ button {
 }
 
 @keyframes beat {
-  to {
-    height:5px;
-    opacity:.5;
-  }
+  to {height:5px;opacity:.5}
 }
 
-.about {
-  text-align:center;
-}
+.about {text-align:center}
 
 .roundlogo {
   width:94px;
@@ -390,9 +309,7 @@ button {
   margin:8px auto;
 }
 
-.about p {
-  margin:6px 0;
-}
+.about p {margin:6px 0}
 
 .clock {
   font-size:clamp(24px,2.4vw,38px);
@@ -401,16 +318,11 @@ button {
   letter-spacing:2px;
 }
 
-.date {
-  color:#bdb1a5;
-}
+.date {color:#bdb1a5}
 
-.media {
-  margin-top:15px;
-}
+.media {margin-top:15px}
 
 .player-frame {
-  position:relative;
   width:100%;
   aspect-ratio:16/9;
   background:#000;
@@ -420,14 +332,13 @@ button {
 }
 
 .player-frame iframe {
-  position:absolute;
-  inset:0;
   display:block;
   width:100%;
   height:100%;
   border:0;
 }
 
+/* Lista automatike e YouTube */
 .youtube-list {
   display:grid;
   grid-template-columns:repeat(auto-fill,minmax(145px,1fr));
@@ -463,10 +374,7 @@ button {
   border-radius:7px;
 }
 
-.video-card span {
-  font-size:12px;
-  font-weight:bold;
-}
+.video-card span {font-size:12px;font-weight:bold}
 
 .list-message {
   color:#c5b9aa;
@@ -484,14 +392,11 @@ button {
   display:inline-block;
   padding:9px 15px;
   border:1px solid #c88a36;
-  color:#fff2db;
   background:#420b15;
   border-radius:10px;
 }
 
-.cta:hover {
-  background:#7e1423;
-}
+.cta:hover {background:#7e1423}
 
 .footer {
   margin:18px 0 4px;
@@ -505,9 +410,7 @@ button {
   font-size:13px;
 }
 
-.footer a {
-  text-decoration:underline;
-}
+.footer a {text-decoration:underline}
 
 .notes {
   text-align:center;
@@ -517,27 +420,14 @@ button {
 }
 
 @media(max-width:1120px) {
-  .grid {
-    grid-template-columns:1fr;
-  }
-
-  .right {
-    grid-template-columns:1fr 1fr;
-  }
-
-  .bottom {
-    grid-template-columns:1fr 1fr;
-  }
-
-  .clockpanel {
-    grid-column:span 2;
-  }
+  .grid {grid-template-columns:1fr}
+  .right {grid-template-columns:1fr 1fr}
+  .bottom {grid-template-columns:1fr 1fr}
+  .clockpanel {grid-column:span 2}
 }
 
 @media(max-width:680px) {
-  .shell {
-    display:block;
-  }
+  .shell {display:block}
 
   .sidebar {
     position:sticky;
@@ -549,89 +439,30 @@ button {
     gap:5px;
   }
 
-  .crest {
-    width:45px;
-    height:45px;
-    border-radius:9px;
-  }
-
-  .artist-name,.artist-job,.artist-ai {
-    display:none;
-  }
-
-  .nav {
-    display:flex;
-    overflow-x:auto;
-    gap:5px;
-  }
-
-  .nav a {
-    font-size:12px;
-    padding:7px;
-    white-space:nowrap;
-  }
-
-  .nav a span {
-    font-size:17px;
-  }
-
-  .sidebar-foot {
-    display:none;
-  }
-
-  .page {
-    padding:9px;
-  }
-
-  .panel {
-    padding:12px;
-  }
-
-  .panel h2 {
-    font-size:18px;
-  }
+  .crest {width:45px;height:45px}
+  .nav {display:flex;overflow-x:auto;gap:5px}
+  .nav a {font-size:12px;padding:7px;white-space:nowrap}
+  .nav a span {font-size:17px}
+  .sidebar-foot {display:none}
+  .page {padding:9px}
+  .banner {height:105px}
+  .panel {padding:12px}
+  .panel h2 {font-size:18px}
 
   .track {
     grid-template-columns:44px minmax(0,1fr) auto;
     gap:8px;
   }
 
-  .art {
-    width:42px;
-    height:42px;
-    font-size:23px;
-  }
+  .art {width:42px;height:42px;font-size:23px}
+  .track strong {font-size:13px}
+  .mini-btn {padding:7px 8px;font-size:11px}
 
-  .track strong {
-    font-size:13px;
-  }
-
-  .mini-btn {
-    padding:7px 8px;
-    font-size:11px;
-  }
-
-  .right,.bottom {
-    grid-template-columns:1fr;
-  }
-
-  .clockpanel {
-    grid-column:auto;
-  }
-
-  .footer {
-    display:block;
-    text-align:center;
-  }
-
-  .footer>* {
-    display:block;
-    margin:9px 0;
-  }
-
-  .youtube-list {
-    grid-template-columns:repeat(2,minmax(0,1fr));
-  }
+  .right,.bottom {grid-template-columns:1fr}
+  .clockpanel {grid-column:auto}
+  .footer {display:block;text-align:center}
+  .footer>* {display:block;margin:9px 0}
+  .youtube-list {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -640,6 +471,12 @@ button {
     scroll-behavior:auto!important;
   }
 }
+.contact-links p {margin:8px 0;overflow-wrap:anywhere}
+.contact-links a {color:var(--lightgold)}
+@media (min-width:681px) {
+  .sidebar > div:first-child { margin-top:60px; flex-shrink:0; }
+  .sidebar { overflow-y:auto; }
+}
 </style>
 </head>
 
@@ -647,55 +484,41 @@ button {
 
 <div class="shell">
 
-<aside class="sidebar">
-
-  <div class="identity">
-
-    <img class="crest"
-      src="https://xatimg.com/image/7ZzA7xVgV2U1.png"
-      alt="NAKI"
-      onerror="this.onerror=null;this.src='assets/logo.webp';">
-
-    <div class="artist-name">NAKI</div>
-    <div class="artist-job">Music Producer &amp; DJ</div>
-    <div class="artist-ai">AI Music Creator</div>
-
-  </div>
+<aside class="sidebar" aria-label="Menu">
+  <div style="text-align:center">
+  <img class="crest" src="https://xatimg.com/image/7ZzA7xVgV2U1.png"
+       alt="NAKI" onerror="this.onerror=null;this.src='assets/logo.webp';" style="border:2px solid #d3a44d;border-radius:20px;box-shadow:0 0 15px #d3a44d66;">
+  <div style="color:#ffe0a0;font-size:25px;font-weight:bold;">NAKI</div>
+  <div style="color:#d3a44d;font-size:12px;">Music Producer &amp; DJ</div>
+  <div style="color:#c5b9aa;font-size:11px;">AI Music Creator</div>
+</div>
 
   <nav class="nav">
-
     <a href="#ballina"><span>🏠</span>Ballina</a>
     <a href="#muzika"><span>🎵</span>Muzika ime</a>
     <a href="#youtube"><span>▶️</span>YouTube</a>
     <a href="#radio"><span>📻</span>Radio Live</a>
     <a href="#profili"><span>👤</span>Profili</a>
     <a href="#kontakt"><span>✉️</span>Kontakt</a>
-
   </nav>
 
   <div class="sidebar-foot">
     <strong>🦅</strong>
-    DEÇAN<br>
-    ★<br>
-    WIEN<br>
-    🇽🇰 🇦🇹
+    DEÇAN<br>★<br>WIEN<br>🇽🇰 🇦🇹
   </div>
-
 </aside>
 
 <main class="page">
 
 <header class="banner" id="ballina">
-
-  <img src="assets/banner.webp"
-       alt="NAKI Official Royal Xatspace">
-
+  <h1 class="sr-only">
+    NAKI - Official Royal Kuq e Zi Xatspace
+  </h1>
 </header>
 
 <div class="grid">
 
 <section class="panel" id="muzika">
-
   <div class="panel-title">
     <h2>♫ NAKI MUSIC</h2>
     <small>Official Collection</small>
@@ -704,192 +527,92 @@ button {
   <div class="tracks">
 
     <div class="track">
-
       <div class="art">❤️</div>
-
       <div>
         <strong>Edhe Një Jetë Me Ty</strong>
         <small>NAKI • Baladë romantike</small>
-        <div class="wave"></div>
+        <div class="wave" aria-hidden="true"></div>
       </div>
-
-      <a class="mini-btn"
-         target="_blank"
-         rel="noopener"
+      <a class="mini-btn" target="_blank" rel="noopener"
          href="https://www.youtube.com/results?search_query=NAKI+Edhe+Nje+Jete+Me+Ty">
         Kërko
       </a>
-
     </div>
 
     <div class="track">
-
       <div class="art">💔</div>
-
       <div>
         <strong>2 Vite Me Ty – Vazhdimi</strong>
         <small>NAKI • Projekti muzikor</small>
-        <div class="wave"></div>
+        <div class="wave" aria-hidden="true"></div>
       </div>
-
-      <a class="mini-btn"
-         target="_blank"
-         rel="noopener"
+      <a class="mini-btn" target="_blank" rel="noopener"
          href="https://www.youtube.com/results?search_query=NAKI+2+Vite+Me+Ty">
         Kërko
       </a>
-
     </div>
 
     <div class="track">
-
       <div class="art">🔥</div>
-
       <div>
         <strong>Nata Ju Bo Ditë</strong>
         <small>NAKI • Muzikë moderne</small>
-        <div class="wave"></div>
+        <div class="wave" aria-hidden="true"></div>
       </div>
-
-      <a class="mini-btn"
-         target="_blank"
-         rel="noopener"
+      <a class="mini-btn" target="_blank" rel="noopener"
          href="https://www.youtube.com/results?search_query=NAKI+Nata+Ju+Bo+Dite">
         Kërko
       </a>
-
     </div>
 
     <div class="track">
-
       <div class="art">🌹</div>
-
       <div>
         <strong>Nuse Për Tjetër, Zemra Jem</strong>
         <small>NAKI • Baladë emocionale</small>
-        <div class="wave"></div>
+        <div class="wave" aria-hidden="true"></div>
       </div>
-
-      <a class="mini-btn"
-         target="_blank"
-         rel="noopener"
+      <a class="mini-btn" target="_blank" rel="noopener"
          href="https://www.youtube.com/results?search_query=NAKI+Nuse+Per+Tjeter+Zemra+Jem">
         Kërko
       </a>
-
     </div>
 
   </div>
 
   <p class="disclaimer">
-    Dëgjo këngët e NAKI në playlistën zyrtare
-    të YouTube më poshtë. Butonat Kërko hapin
-    kërkimin për këngët individuale.
+    Për videot e playlistës përdor listën automatike
+    te player-i YouTube më poshtë. Butonat Kërko
+    përdoren për titujt ende pa lidhje individuale të verifikuara.
   </p>
-
 </section>
 
 <div class="right">
 
-<section class="panel music-feature">
+  <section class="panel music-feature">
+    <img class="eagle-art"
+         src="assets/eagle-panel.webp"
+         alt="Shqiponja dykrenare me flamurin kuq e zi">
 
-  <img class="eagle-art"
-       src="assets/eagle-panel.webp"
-       alt="Shqiponja dykrenare">
-
-  <a class="play-btn" href="#youtube">
-    ▶ Dëgjo këngët e NAKI
-  </a>
-
-</section>
-
-<section class="panel" id="kontakt">
-
-  <div class="panel-title">
-    <h3>✉️ KONTAKT</h3>
-  </div>
-
-  <div class="contact-list">
-
-    <a class="contact-item"
-       href="https://www.youtube.com/@radiodeqani"
-       target="_blank" rel="noopener">
-
-      <span class="contact-icon">▶️</span>
-
-      <div>
-        <strong>YouTube</strong>
-        <small>youtube.com/@radiodeqani</small>
-      </div>
-
+    <a class="play-btn" href="#youtube">
+      ▶ Dëgjo këngët e NAKI
     </a>
+  </section>
 
-    <a class="contact-item"
-       href="https://www.tiktok.com/@radiodeqani"
-       target="_blank" rel="noopener">
+  <section class="panel" id="kontakt">
+    <div class="panel-title">
+      <h3>✉️ KONTAKT</h3>
+    </div>
 
-      <span class="contact-icon">🎵</span>
-
-      <div>
-        <strong>TikTok</strong>
-        <small>tiktok.com/@radiodeqani</small>
-      </div>
-
-    </a>
-
-    <a class="contact-item"
-       href="https://www.facebook.com/radiodeqani"
-       target="_blank" rel="noopener">
-
-      <span class="contact-icon">🌐</span>
-
-      <div>
-        <strong>Facebook</strong>
-        <small>facebook.com/radiodeqani</small>
-      </div>
-
-    </a>
-
-    <a class="contact-item"
-       href="https://radiodeqani.com"
-       target="_blank" rel="noopener">
-
-      <span class="contact-icon">🌍</span>
-
-      <div>
-        <strong>Official Website</strong>
-        <small>www.radiodeqani.com</small>
-      </div>
-
-    </a>
-
-    <a class="contact-item"
-       href="mailto:info@radiodeqani.com">
-
-      <span class="contact-icon">✉️</span>
-
-      <div>
-        <strong>Email</strong>
-        <small>info@radiodeqani.com</small>
-      </div>
-
-    </a>
-
-    <a class="contact-item"
-       href="tel:+436603210770">
-
-      <span class="contact-icon">📱</span>
-
-      <div>
-        <strong>Mobile</strong>
-        <small>+43 660 3210770</small>
-      </div>
-
-    </a>
-
-  </div>
-
-</section>
+    <div class="contact-links">
+      <p><strong>YouTube:</strong> <a href="https://www.youtube.com/@radiodeqani" target="_blank" rel="noopener">https://www.youtube.com/@radiodeqani</a></p>
+      <p><strong>TikTok:</strong> <a href="https://www.tiktok.com/@radiodeqani" target="_blank" rel="noopener">https://www.tiktok.com/@radiodeqani</a></p>
+      <p><strong>Facebook:</strong> <a href="https://www.facebook.com/radiodeqani" target="_blank" rel="noopener">https://www.facebook.com/radiodeqani</a></p>
+      <p><strong>Web:</strong> <a href="https://radiodeqani.com" target="_blank" rel="noopener">https://radiodeqani.com</a></p>
+      <p><strong>Email:</strong> <a href="mailto:info@radiodeqani.com" target="_blank" rel="noopener">info@radiodeqani.com</a></p>
+      <p><strong>Mobil:</strong> <a href="tel:+436603210770" target="_blank" rel="noopener">+43 660 3210770</a></p>
+    </div>
+  </section>
 
 </div>
 </div>
@@ -897,7 +620,6 @@ button {
 <div class="bottom">
 
 <section class="panel radio-section" id="radio">
-
   <div class="panel-title">
     <h3>🎙 RadioDeçani Live</h3>
   </div>
@@ -906,26 +628,21 @@ button {
 
   <p>Muzikë shqiptare • LIVE</p>
 
-  <div class="bars"></div>
+  <div class="bars" aria-hidden="true"></div>
 
   <audio controls id="live" preload="none">
-
     <source
       src="https://mars.streamerr.co/radiodeqani/stream"
       type="audio/mpeg">
-
     Shfletuesi nuk mbështet audio.
-
   </audio>
 
   <div class="radio-status" id="radioStatus">
     Shtyp Play për ta dëgjuar radion.
   </div>
-
 </section>
 
 <section class="panel about" id="profili">
-
   <div class="panel-title">
     <h3>👑 Veton Demhasaj (NAKI)</h3>
   </div>
@@ -934,56 +651,30 @@ button {
        src="assets/logo.webp"
        alt="Stema NAKI">
 
-  <p><strong>NAKI</strong></p>
-  <p>Music Producer &amp; DJ</p>
-  <p>AI Music Creator</p>
+  <p><strong>NAKI</strong> • Krijues muzike me AI</p>
   <p>🇽🇰 Deçan, Kosovë</p>
   <p>🇦🇹 Wien, Austri</p>
-
 </section>
 
 <section class="panel clockpanel">
-
   <div class="panel-title">
     <h3>🕒 Ora në Wien</h3>
   </div>
 
-  <div class="clock" id="clock">
-    --:--:--
-  </div>
-
-  <p class="date" id="date">
-    Europe/Vienna
-  </p>
-
-  <img src="assets/flag-kosovo.webp"
-       alt="Deçan dhe Wien"
-       style="display:block;width:100%;max-width:170px;height:auto;margin:15px auto;border-radius:10px;">
-
+  <div class="clock" id="clock">--:--:--</div>
+  <p class="date" id="date">Europe/Vienna</p>
 </section>
 
 </div>
 
 <section class="panel media" id="youtube">
-
   <div class="panel-title">
-
     <h2>▶️ YOUTUBE – NAKI OFFICIAL SONGS</h2>
-    <small>Official Playlist</small>
-
+    <small>Playlist</small>
   </div>
 
   <div class="player-frame">
-
-    <iframe
-      id="nakiYouTubePlayer"
-      src="https://www.youtube.com/embed/videoseries?list=PLpuLkFt2o8hGOmTSaOAFJ_J8lFTxxPvUn&amp;enablejsapi=1&amp;origin=https%3A%2F%2Fradiodeqani.github.io&amp;rel=0&amp;playsinline=1"
-      title="NAKI Official YouTube Playlist"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-      referrerpolicy="strict-origin-when-cross-origin"
-      allowfullscreen>
-    </iframe>
-
+    <iframe id="nakiYouTubePlayer" title="NAKI Official Songs" src="https://www.youtube.com/embed/videoseries?list=PLpuLkFt2o8hGOmTSaOAFJ_J8lFTxxPvUn&amp;enablejsapi=1&amp;playsinline=1&amp;rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
   </div>
 
   <h3 style="margin-top:22px">
@@ -991,79 +682,51 @@ button {
   </h3>
 
   <div class="list-message" id="playlistStatus">
-    Përdor player-in për të dëgjuar këngët.
-    Lista automatike po ngarkohet...
+    Duke ngarkuar listën e videove...
   </div>
 
-  <div class="youtube-list" id="nakiPlaylist">
-
-    <a class="video-card"
-       href="https://www.youtube.com/watch?v=CEP7am6g2pM"
-       target="_blank" rel="noopener">
-
-      <img src="https://i.ytimg.com/vi/CEP7am6g2pM/mqdefault.jpg"
-           alt="NAKI Official Song">
-
-      <span>▶ NAKI Official Song</span>
-
-    </a>
-
-  </div>
+  <div class="youtube-list" id="nakiPlaylist"></div>
 
   <div class="cta-row">
-
     <a class="cta"
        href="https://www.youtube.com/playlist?list=PLpuLkFt2o8hGOmTSaOAFJ_J8lFTxxPvUn"
        target="_blank" rel="noopener">
-      ▶ Hape playlistën në YouTube
-    </a>
-
-    <a class="cta"
-       href="https://www.youtube.com/@radiodeqani"
-       target="_blank" rel="noopener">
-      YouTube Official Channel
+      Hape playlistën në YouTube
     </a>
 
     <a class="cta" href="#radio">
-      📻 Dëgjo RadioDeçani Live
+      Dëgjo RadioDeçani Live
     </a>
-
   </div>
-
 </section>
 
 <footer class="footer">
-
   <span>
     © 2026 NAKI / RadioDeçani –
     Të gjitha të drejtat e rezervuara.
   </span>
 
-  <span>
-    🦅 KUQ E ZI • WIEN • DEÇAN
-  </span>
+  <span>🦅 KUQ E ZI • WIEN • DEÇAN</span>
 
   <span>
     <a href="https://radiodeqani.com"
        target="_blank" rel="noopener">
-      www.radiodeqani.com
+      radiodeqani.com
     </a>
   </span>
-
 </footer>
 
 <div class="notes">
-  NAKI Official Xatspace • Royal Kuq e Zi
+  Valët muzikore janë dekorative.
+  Riprodhimi i videove varet nga YouTube.
 </div>
 
 </main>
 </div>
 
 <script>
-
 /* ORA NË WIEN */
-
-const timeFmt = new Intl.DateTimeFormat("de-AT", {
+const timeFmt = new Intl.DateTimeFormat("de-AT",{
   timeZone:"Europe/Vienna",
   hour:"2-digit",
   minute:"2-digit",
@@ -1071,7 +734,7 @@ const timeFmt = new Intl.DateTimeFormat("de-AT", {
   hour12:false
 });
 
-const dateFmt = new Intl.DateTimeFormat("sq-AL", {
+const dateFmt = new Intl.DateTimeFormat("sq-AL",{
   timeZone:"Europe/Vienna",
   weekday:"long",
   day:"numeric",
@@ -1079,62 +742,33 @@ const dateFmt = new Intl.DateTimeFormat("sq-AL", {
   year:"numeric"
 });
 
-function updateClock() {
-
-  const now = new Date();
-
-  document.getElementById("clock").textContent =
-    timeFmt.format(now);
-
-  document.getElementById("date").textContent =
-    dateFmt.format(now);
-
+function updateClock(){
+  const now=new Date();
+  document.getElementById("clock").textContent=timeFmt.format(now);
+  document.getElementById("date").textContent=dateFmt.format(now);
 }
 
 updateClock();
 setInterval(updateClock,1000);
 
-
-/* VALËT MUZIKORE */
-
+/* VALËT DEKORATIVE */
 document.querySelectorAll(".wave").forEach((el,i)=>{
-
   for(let n=0;n<43;n++){
-
     const bar=document.createElement("b");
-
-    bar.style.setProperty(
-      "--h",
-      (5+((n*17+i*13)%18))+"px"
-    );
-
+    bar.style.setProperty("--h",
+      (5+((n*17+i*13)%18))+"px");
     el.appendChild(bar);
-
   }
-
 });
 
-
-/* RADIODEÇANI LIVE */
-
+/* RADIODEÇANI */
 const barwrap=document.querySelector(".bars");
 
 for(let i=0;i<35;i++){
-
   const bar=document.createElement("b");
-
-  bar.style.setProperty(
-    "--h",
-    (7+(i*13)%28)+"px"
-  );
-
-  bar.style.setProperty(
-    "--delay",
-    (i*37%700)+"ms"
-  );
-
+  bar.style.setProperty("--h",(7+(i*13)%28)+"px");
+  bar.style.setProperty("--delay",(i*37%700)+"ms");
   barwrap.appendChild(bar);
-
 }
 
 const radio=document.getElementById("live");
@@ -1142,34 +776,27 @@ const radioPanel=document.querySelector(".radio-section");
 const radioStatus=document.getElementById("radioStatus");
 
 radio.addEventListener("playing",()=>{
-
   radioPanel.classList.add("playing");
-  radioStatus.textContent="🔴 RadioDeçani po transmeton LIVE";
-
+  radioStatus.textContent="Radio po luan";
 });
 
 radio.addEventListener("pause",()=>{
-
   radioPanel.classList.remove("playing");
   radioStatus.textContent="Radio e ndalur";
-
 });
 
 radio.addEventListener("waiting",()=>{
-
   radioStatus.textContent="Duke u lidhur me radion...";
-
 });
 
 radio.addEventListener("error",()=>{
-
   radioPanel.classList.remove("playing");
-  radioStatus.textContent="Radio nuk u hap. Provo përsëri.";
-
+  radioStatus.textContent="Stream-i nuk u hap. Provo përsëri.";
 });
 
-
-/* YOUTUBE OFFICIAL PLAYLIST */
+/* YOUTUBE PLAYER */
+const PLAYLIST_ID="PLpuLkFt2o8hGOmTSaOAFJ_J8lFTxxPvUn";
+const FIRST_VIDEO="CEP7am6g2pM";
 
 let nakiPlayer=null;
 let nakiVideoIds=[];
@@ -1177,66 +804,33 @@ let nakiVideoIds=[];
 const playlistArea=document.getElementById("nakiPlaylist");
 const playlistStatus=document.getElementById("playlistStatus");
 
-window.onYouTubeIframeAPIReady=function(){
+function onYouTubeIframeAPIReady(){
+  nakiPlayer=new YT.Player("nakiYouTubePlayer",{
+    events:{onReady:onNakiReady,onStateChange:onNakiStateChange,onError:onNakiError}
+  });
+}
+function onNakiReady(){
+  refreshNakiPlaylist();
+}
 
-  try {
-
-    nakiPlayer=new YT.Player("nakiYouTubePlayer",{
-
-      events:{
-
-        onReady:function(){
-
-          refreshNakiPlaylist();
-
-        },
-
-        onStateChange:function(event){
-
-          refreshNakiPlaylist();
-          markActiveVideo();
-
-          if(event.data===1){
-
-            radio.pause();
-
-          }
-
-        },
-
-        onError:function(){
-
-          playlistStatus.textContent=
-            "Videoja nuk mund të luhet këtu. "+
-            "Përdor playlistën zyrtare në YouTube.";
-
-        }
-
-      }
-
-    });
-
-  } catch(error) {
-
-    playlistStatus.textContent=
-      "Përdor player-in ose hape playlistën në YouTube.";
-
+function onNakiStateChange(event){
+  if(event.data===YT.PlayerState.CUED ||
+     event.data===YT.PlayerState.PLAYING){
+    refreshNakiPlaylist();
+    markActiveVideo();
   }
+}
 
-};
-
+function onNakiError(event){
+  playlistStatus.textContent=
+    "Kjo video nuk mund të luhet këtu. Provo një tjetër.";
+}
 
 function refreshNakiPlaylist(){
+  if(!nakiPlayer || !nakiPlayer.getPlaylist) return;
 
-  if(!nakiPlayer ||
-     typeof nakiPlayer.getPlaylist!=="function"){
-
-    return;
-
-  }
-
-  const ids=nakiPlayer.getPlaylist() || [];
-
+  let ids;
+  try { ids=nakiPlayer.getPlaylist() || []; } catch(e) { return; }
   if(!ids.length) return;
 
   const same=
@@ -1246,82 +840,47 @@ function refreshNakiPlaylist(){
   if(same) return;
 
   nakiVideoIds=ids;
-
   playlistArea.replaceChildren();
-
   playlistStatus.textContent=
-    "Zgjidh një kopertinë për ta dëgjuar këngën.";
+    "Zgjidh një kopertinë për ta dëgjuar në player.";
 
   ids.forEach((id,index)=>{
-
     const btn=document.createElement("button");
-
     btn.type="button";
     btn.className="video-card";
 
     const img=document.createElement("img");
-
-    img.src=
-      "https://i.ytimg.com/vi/"+id+"/mqdefault.jpg";
-
+    img.src="https://i.ytimg.com/vi/"+id+"/mqdefault.jpg";
     img.loading="lazy";
-    img.alt="NAKI Official Song "+(index+1);
+    img.alt="Kopertina e videos "+(index+1);
 
     const label=document.createElement("span");
-
     label.textContent="▶ Video "+(index+1);
 
     btn.append(img,label);
-
-    btn.addEventListener("click",()=>{
-
-      playNakiVideo(index);
-
-    });
+    btn.addEventListener("click",()=>playNakiVideo(index));
 
     playlistArea.appendChild(btn);
-
   });
 
   markActiveVideo();
-
 }
 
-
 function playNakiVideo(index){
-
-  if(!nakiPlayer ||
-     !nakiVideoIds[index] ||
-     typeof nakiPlayer.playVideoAt!=="function"){
-
-    return;
-
-  }
-
-  radio.pause();
+  if(!nakiPlayer || !nakiVideoIds[index]) return;
 
   nakiPlayer.playVideoAt(index);
 
   document.getElementById("youtube").scrollIntoView({
-
     behavior:"smooth",
     block:"start"
-
   });
 
   markActiveVideo(index);
-
 }
 
-
 function markActiveVideo(forcedIndex){
-
-  if(!nakiPlayer ||
-     typeof nakiPlayer.getPlaylistIndex!=="function"){
-
-    return;
-
-  }
+  if(!nakiPlayer || typeof nakiPlayer.getPlaylistIndex!=="function") return;
 
   const index=Number.isInteger(forcedIndex)
     ?forcedIndex
@@ -1329,67 +888,34 @@ function markActiveVideo(forcedIndex){
 
   playlistArea.querySelectorAll(".video-card")
     .forEach((btn,i)=>{
-
       btn.classList.toggle("active",i===index);
-
     });
-
 }
 
-
-radio.addEventListener("playing",()=>{
-
-  if(nakiPlayer &&
-     typeof nakiPlayer.pauseVideo==="function"){
-
-    nakiPlayer.pauseVideo();
-
-  }
-
-});
-
-
+/* Rifreskim i kufizuar nëse playlist-a ngarkohet me vonesë */
 let playlistAttempts=0;
 
 const playlistCheck=setInterval(()=>{
-
   playlistAttempts++;
-
-  refreshNakiPlaylist();
-
   if(nakiVideoIds.length || playlistAttempts>=20){
-
     clearInterval(playlistCheck);
-
     if(!nakiVideoIds.length){
-
       playlistStatus.textContent=
-        "Përdor kontrollet e playlistës në player "+
-        "ose hape playlistën zyrtare në YouTube.";
-
+        "Lista automatike nuk u kthye nga YouTube. " +
+        "Përdor kontrollet e playlistës në player " +
+        "ose butonin e playlistës më poshtë.";
     }
-
+    return;
   }
-
+  refreshNakiPlaylist();
 },1500);
 
-
+/* Ngarkimi i YouTube API */
 const ytScript=document.createElement("script");
-
 ytScript.src="https://www.youtube.com/iframe_api";
-
 ytScript.async=true;
-
-ytScript.onerror=function(){
-
-  playlistStatus.textContent=
-    "Lista automatike nuk u ngarkua. "+
-    "Përdor player-in ose lidhjen e YouTube.";
-
-};
-
+ytScript.onerror=()=>{playlistStatus.textContent="Lista automatike nuk u ngarkua. Përdor player-in ose hape playlistën në YouTube.";};
 document.head.appendChild(ytScript);
-
 </script>
 
 </body>
