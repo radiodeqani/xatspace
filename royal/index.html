@@ -430,17 +430,22 @@ button {cursor:pointer;font:inherit}
   .shell {display:block}
 
   .sidebar {
-    position:sticky;
-    top:0;
+    position:relative;
     height:auto;
-    z-index:5;
-    padding:7px;
-    flex-direction:row;
-    gap:5px;
+    padding:66px 9px 9px;
+    flex-direction:column;
+    gap:8px;
   }
 
-  .crest {width:45px;height:45px}
+  .crest {
+    display:block;
+    width:84px;
+    height:84px;
+    margin:0 auto 4px;
+    object-fit:contain;
+  }
   .nav {display:flex;overflow-x:auto;gap:5px}
+  .nav a {flex-shrink:0}
   .nav a {font-size:12px;padding:7px;white-space:nowrap}
   .nav a span {font-size:17px}
   .sidebar-foot {display:none}
