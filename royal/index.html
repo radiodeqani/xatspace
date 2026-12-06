@@ -1,0 +1,938 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08070a">
+<meta name="description" content="NAKI Official Xatspace - Muzikë, RadioDeçani Live dhe identitet kuq e zi.">
+<title>NAKI | Royal Kuq e Zi</title>
+
+<style>
+:root {
+  --bg:#070609;
+  --panel:#0c0b0e;
+  --gold:#d3a44d;
+  --lightgold:#ffe0a0;
+  --red:#eb192b;
+  --line:#775321;
+  --muted:#c5b9aa;
+}
+
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:#fff2db;
+  font:15px/1.55 Arial,Helvetica,sans-serif;
+}
+
+body::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 65% 0,#61030d77,transparent 49%),
+    linear-gradient(135deg,#24030855,#060508 50%,#27040b44);
+  z-index:-1;
+}
+
+a {color:inherit;text-decoration:none}
+button {cursor:pointer;font:inherit}
+
+.shell {
+  display:grid;
+  grid-template-columns:200px minmax(0,1fr);
+  max-width:1900px;
+  min-height:100vh;
+  margin:auto;
+}
+
+.sidebar {
+  position:sticky;
+  top:0;
+  height:100vh;
+  padding:15px 12px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:16px;
+  background:linear-gradient(180deg,#140607,#070709);
+  border-right:1px solid var(--line);
+}
+
+.crest {
+  width:145px;
+  height:150px;
+  object-fit:cover;
+  border-radius:20px;
+  filter:drop-shadow(0 0 12px #aa430c55);
+}
+
+.nav {display:grid;gap:8px;width:100%}
+
+.nav a {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:12px 9px;
+  background:#120d0d;
+  border:1px solid #533414;
+  border-radius:12px;
+  transition:.2s;
+}
+
+.nav a span {font-size:20px}
+
+.nav a:hover,
+.nav a:focus-visible {
+  background:#4d0c12;
+  border-color:#f3ad47;
+  box-shadow:0 0 12px #ff233c55;
+}
+
+.sidebar-foot {
+  margin-top:auto;
+  text-align:center;
+  color:var(--gold);
+  font-weight:bold;
+  font-size:12px;
+  letter-spacing:.12em;
+}
+
+.sidebar-foot strong {
+  display:block;
+  font-size:29px;
+}
+
+.page {
+  padding:15px 18px 20px;
+  min-width:0;
+}
+
+.banner {
+  position:relative;
+  height:180px;
+  background:#10080a url("assets/banner.webp") center/cover no-repeat;
+  border:1px solid #bb7622;
+  border-radius:16px;
+  box-shadow:0 8px 30px #000b;
+  overflow:hidden;
+}
+
+.sr-only {
+  position:absolute;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:minmax(0,1.7fr) minmax(320px,.8fr);
+  gap:15px;
+  margin-top:15px;
+}
+
+.panel {
+  min-width:0;
+  padding:17px;
+  background:linear-gradient(170deg,#0e0e12f7,#09090dfb);
+  border:1px solid #8d652e;
+  border-radius:15px;
+  box-shadow:0 8px 30px #000b;
+}
+
+.panel-title {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  padding-bottom:12px;
+  margin-bottom:9px;
+  border-bottom:1px solid #9d6f2b;
+}
+
+.panel h2,.panel h3 {
+  margin:0;
+  color:var(--gold);
+  letter-spacing:.03em;
+}
+
+.panel h2 {font-size:22px}
+.panel h3 {font-size:18px}
+.panel-title small {color:var(--lightgold);font-style:italic}
+
+.tracks {display:grid}
+
+.track {
+  display:grid;
+  grid-template-columns:58px minmax(0,1fr) auto;
+  align-items:center;
+  gap:13px;
+  padding:12px 4px;
+  border-bottom:1px solid #56422266;
+}
+
+.track:last-child {border-bottom:0}
+
+.art {
+  height:56px;
+  width:56px;
+  display:grid;
+  place-items:center;
+  border-radius:9px;
+  font-size:32px;
+  border:1px solid #ad6b20;
+  background:radial-gradient(circle at 30% 20%,#b62335,#250b13 75%);
+}
+
+.track strong {display:block;font-size:15px}
+.track small {color:var(--muted)}
+
+.wave {
+  display:flex;
+  align-items:center;
+  gap:2px;
+  height:23px;
+  margin-top:6px;
+  overflow:hidden;
+}
+
+.wave b {
+  width:3px;
+  flex:none;
+  height:var(--h);
+  background:linear-gradient(#ffd882,#b87b23);
+  border-radius:3px;
+}
+
+.mini-btn,.play-btn {
+  display:inline-block;
+  padding:9px 13px;
+  color:#ffdda2;
+  font-weight:bold;
+  text-align:center;
+  background:linear-gradient(140deg,#741013,#240808);
+  border:1px solid #dca04e;
+  border-radius:22px;
+}
+
+.mini-btn:hover,.play-btn:hover {
+  filter:brightness(1.3);
+}
+
+.disclaimer {
+  font-size:12px;
+  color:#b4aca6;
+}
+
+.right {
+  display:grid;
+  gap:15px;
+  align-content:start;
+}
+
+.music-feature {text-align:center}
+
+.eagle-art {
+  display:block;
+  width:100%;
+  aspect-ratio:1.9/1;
+  object-fit:cover;
+  border:1px solid #754317;
+  border-radius:12px;
+}
+
+.music-feature .play-btn {
+  margin:13px 0 2px;
+}
+
+.bottom {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:15px;
+  margin-top:15px;
+}
+
+.radio-section {text-align:center}
+.radio-icon {font-size:42px}
+.radio-section h3 {margin:6px}
+
+.radio-section audio {
+  display:block;
+  width:100%;
+  margin:12px auto;
+}
+
+.radio-status {
+  color:#c7b3a0;
+  font-size:12px;
+}
+
+.bars {
+  height:36px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:3px;
+  margin-top:14px;
+}
+
+.bars b {
+  width:4px;
+  height:var(--h);
+  border-radius:2px;
+  background:linear-gradient(#ff6470,#b9001a);
+}
+
+.radio-section.playing .bars b {
+  animation:beat .8s ease-in-out infinite alternate;
+  animation-delay:var(--delay);
+}
+
+@keyframes beat {
+  to {height:5px;opacity:.5}
+}
+
+.about {text-align:center}
+
+.roundlogo {
+  width:94px;
+  height:94px;
+  object-fit:cover;
+  border-radius:50%;
+  border:2px solid var(--gold);
+  margin:8px auto;
+}
+
+.about p {margin:6px 0}
+
+.clock {
+  font-size:clamp(24px,2.4vw,38px);
+  font-weight:900;
+  color:var(--lightgold);
+  letter-spacing:2px;
+}
+
+.date {color:#bdb1a5}
+
+.media {margin-top:15px}
+
+.player-frame {
+  width:100%;
+  aspect-ratio:16/9;
+  background:#000;
+  border:1px solid #7b511f;
+  border-radius:12px;
+  overflow:hidden;
+}
+
+.player-frame iframe {
+  display:block;
+  width:100%;
+  height:100%;
+  border:0;
+}
+
+/* Lista automatike e YouTube */
+.youtube-list {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(145px,1fr));
+  gap:12px;
+  margin-top:15px;
+}
+
+.video-card {
+  display:flex;
+  flex-direction:column;
+  text-align:left;
+  gap:7px;
+  padding:9px;
+  background:#140c10;
+  border:1px solid #875b2d;
+  border-radius:11px;
+  color:#ffdda2;
+  min-width:0;
+}
+
+.video-card:hover,
+.video-card.active {
+  border-color:#ff4055;
+  background:#321016;
+  box-shadow:0 0 12px #ce173b65;
+}
+
+.video-card img {
+  display:block;
+  width:100%;
+  aspect-ratio:16/9;
+  object-fit:cover;
+  border-radius:7px;
+}
+
+.video-card span {font-size:12px;font-weight:bold}
+
+.list-message {
+  color:#c5b9aa;
+  padding:15px 0;
+}
+
+.cta-row {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:12px;
+}
+
+.cta {
+  display:inline-block;
+  padding:9px 15px;
+  border:1px solid #c88a36;
+  background:#420b15;
+  border-radius:10px;
+}
+
+.cta:hover {background:#7e1423}
+
+.footer {
+  margin:18px 0 4px;
+  padding:18px;
+  border-top:1px solid #a06c2c;
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:15px;
+  color:#e3c58d;
+  font-size:13px;
+}
+
+.footer a {text-decoration:underline}
+
+.notes {
+  text-align:center;
+  color:#98877a;
+  font-size:11px;
+  padding-bottom:12px;
+}
+
+@media(max-width:1120px) {
+  .grid {grid-template-columns:1fr}
+  .right {grid-template-columns:1fr 1fr}
+  .bottom {grid-template-columns:1fr 1fr}
+  .clockpanel {grid-column:span 2}
+}
+
+@media(max-width:680px) {
+  .shell {display:block}
+
+  .sidebar {
+    position:sticky;
+    top:0;
+    height:auto;
+    z-index:5;
+    padding:7px;
+    flex-direction:row;
+    gap:5px;
+  }
+
+  .crest {width:45px;height:45px}
+  .nav {display:flex;overflow-x:auto;gap:5px}
+  .nav a {font-size:12px;padding:7px;white-space:nowrap}
+  .nav a span {font-size:17px}
+  .sidebar-foot {display:none}
+  .page {padding:9px}
+  .banner {height:105px}
+  .panel {padding:12px}
+  .panel h2 {font-size:18px}
+
+  .track {
+    grid-template-columns:44px minmax(0,1fr) auto;
+    gap:8px;
+  }
+
+  .art {width:42px;height:42px;font-size:23px}
+  .track strong {font-size:13px}
+  .mini-btn {padding:7px 8px;font-size:11px}
+
+  .right,.bottom {grid-template-columns:1fr}
+  .clockpanel {grid-column:auto}
+  .footer {display:block;text-align:center}
+  .footer>* {display:block;margin:9px 0}
+  .youtube-list {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation:none!important;
+    scroll-behavior:auto!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="shell">
+
+<aside class="sidebar" aria-label="Menu">
+  <img class="crest" src="assets/logo.webp"
+       alt="NAKI Gold me shqiponjë kuq e zi">
+
+  <nav class="nav">
+    <a href="#ballina"><span>🏠</span>Ballina</a>
+    <a href="#muzika"><span>🎵</span>Muzika ime</a>
+    <a href="#youtube"><span>▶️</span>YouTube</a>
+    <a href="#radio"><span>📻</span>Radio Live</a>
+    <a href="#profili"><span>👤</span>Profili</a>
+    <a href="#kontakt"><span>✉️</span>Kontakt</a>
+  </nav>
+
+  <div class="sidebar-foot">
+    <strong>🦅</strong>
+    DEÇAN<br>★<br>WIEN<br>🇽🇰 🇦🇹
+  </div>
+</aside>
+
+<main class="page">
+
+<header class="banner" id="ballina">
+  <h1 class="sr-only">
+    NAKI - Official Royal Kuq e Zi Xatspace
+  </h1>
+</header>
+
+<div class="grid">
+
+<section class="panel" id="muzika">
+  <div class="panel-title">
+    <h2>♫ NAKI MUSIC</h2>
+    <small>Official Collection</small>
+  </div>
+
+  <div class="tracks">
+
+    <div class="track">
+      <div class="art">❤️</div>
+      <div>
+        <strong>Edhe Një Jetë Me Ty</strong>
+        <small>NAKI • Baladë romantike</small>
+        <div class="wave" aria-hidden="true"></div>
+      </div>
+      <a class="mini-btn" target="_blank" rel="noopener"
+         href="https://www.youtube.com/results?search_query=NAKI+Edhe+Nje+Jete+Me+Ty">
+        Kërko
+      </a>
+    </div>
+
+    <div class="track">
+      <div class="art">💔</div>
+      <div>
+        <strong>2 Vite Me Ty – Vazhdimi</strong>
+        <small>NAKI • Projekti muzikor</small>
+        <div class="wave" aria-hidden="true"></div>
+      </div>
+      <a class="mini-btn" target="_blank" rel="noopener"
+         href="https://www.youtube.com/results?search_query=NAKI+2+Vite+Me+Ty">
+        Kërko
+      </a>
+    </div>
+
+    <div class="track">
+      <div class="art">🔥</div>
+      <div>
+        <strong>Nata Ju Bo Ditë</strong>
+        <small>NAKI • Muzikë moderne</small>
+        <div class="wave" aria-hidden="true"></div>
+      </div>
+      <a class="mini-btn" target="_blank" rel="noopener"
+         href="https://www.youtube.com/results?search_query=NAKI+Nata+Ju+Bo+Dite">
+        Kërko
+      </a>
+    </div>
+
+    <div class="track">
+      <div class="art">🌹</div>
+      <div>
+        <strong>Nuse Për Tjetër, Zemra Jem</strong>
+        <small>NAKI • Baladë emocionale</small>
+        <div class="wave" aria-hidden="true"></div>
+      </div>
+      <a class="mini-btn" target="_blank" rel="noopener"
+         href="https://www.youtube.com/results?search_query=NAKI+Nuse+Per+Tjeter+Zemra+Jem">
+        Kërko
+      </a>
+    </div>
+
+  </div>
+
+  <p class="disclaimer">
+    Për videot e playlistës përdor listën automatike
+    te player-i YouTube më poshtë. Butonat Kërko
+    përdoren për titujt ende pa lidhje individuale të verifikuara.
+  </p>
+</section>
+
+<div class="right">
+
+  <section class="panel music-feature">
+    <img class="eagle-art"
+         src="assets/eagle-panel.webp"
+         alt="Shqiponja dykrenare me flamurin kuq e zi">
+
+    <a class="play-btn" href="#youtube">
+      ▶ Dëgjo këngët e NAKI
+    </a>
+  </section>
+
+  <section class="panel" id="kontakt">
+    <div class="panel-title">
+      <h3>✉️ KONTAKT</h3>
+    </div>
+
+    <div class="cta-row">
+      <a class="cta"
+         href="https://www.youtube.com/@radiodeqani"
+         target="_blank" rel="noopener">YouTube</a>
+      <a class="cta"
+         href="https://www.tiktok.com/@radiodeqani"
+         target="_blank" rel="noopener">TikTok</a>
+      <a class="cta"
+         href="https://radiodeqani.com"
+         target="_blank" rel="noopener">Web</a>
+    </div>
+
+    <p>
+      <a href="mailto:info@radiodeqani.com">
+        info@radiodeqani.com
+      </a>
+    </p>
+  </section>
+
+</div>
+</div>
+
+<div class="bottom">
+
+<section class="panel radio-section" id="radio">
+  <div class="panel-title">
+    <h3>🎙 RadioDeçani Live</h3>
+  </div>
+
+  <div class="radio-icon">🎙️</div>
+
+  <p>Muzikë shqiptare • LIVE</p>
+
+  <div class="bars" aria-hidden="true"></div>
+
+  <audio controls id="live" preload="none">
+    <source
+      src="https://mars.streamerr.co/radiodeqani/stream"
+      type="audio/mpeg">
+    Shfletuesi nuk mbështet audio.
+  </audio>
+
+  <div class="radio-status" id="radioStatus">
+    Shtyp Play për ta dëgjuar radion.
+  </div>
+</section>
+
+<section class="panel about" id="profili">
+  <div class="panel-title">
+    <h3>👑 Veton Demhasaj (NAKI)</h3>
+  </div>
+
+  <img class="roundlogo"
+       src="assets/logo.webp"
+       alt="Stema NAKI">
+
+  <p><strong>NAKI</strong> • Krijues muzike me AI</p>
+  <p>🇽🇰 Deçan, Kosovë</p>
+  <p>🇦🇹 Wien, Austri</p>
+</section>
+
+<section class="panel clockpanel">
+  <div class="panel-title">
+    <h3>🕒 Ora në Wien</h3>
+  </div>
+
+  <div class="clock" id="clock">--:--:--</div>
+  <p class="date" id="date">Europe/Vienna</p>
+</section>
+
+</div>
+
+<section class="panel media" id="youtube">
+  <div class="panel-title">
+    <h2>▶️ YOUTUBE – NAKI OFFICIAL SONGS</h2>
+    <small>Playlist</small>
+  </div>
+
+  <div class="player-frame">
+    <div id="nakiYouTubePlayer"></div>
+  </div>
+
+  <h3 style="margin-top:22px">
+    🎵 Zgjidh videon nga playlist-a
+  </h3>
+
+  <div class="list-message" id="playlistStatus">
+    Duke ngarkuar listën e videove...
+  </div>
+
+  <div class="youtube-list" id="nakiPlaylist"></div>
+
+  <div class="cta-row">
+    <a class="cta"
+       href="https://www.youtube.com/playlist?list=PLpuLkFt2o8hGOmTSaOAFJ_J8lFTxxPvUn"
+       target="_blank" rel="noopener">
+      Hape playlistën në YouTube
+    </a>
+
+    <a class="cta" href="#radio">
+      Dëgjo RadioDeçani Live
+    </a>
+  </div>
+</section>
+
+<footer class="footer">
+  <span>
+    © 2026 NAKI / RadioDeçani –
+    Të gjitha të drejtat e rezervuara.
+  </span>
+
+  <span>🦅 KUQ E ZI • WIEN • DEÇAN</span>
+
+  <span>
+    <a href="https://radiodeqani.com"
+       target="_blank" rel="noopener">
+      radiodeqani.com
+    </a>
+  </span>
+</footer>
+
+<div class="notes">
+  Valët muzikore janë dekorative.
+  Riprodhimi i videove varet nga YouTube.
+</div>
+
+</main>
+</div>
+
+<script>
+/* ORA NË WIEN */
+const timeFmt = new Intl.DateTimeFormat("de-AT",{
+  timeZone:"Europe/Vienna",
+  hour:"2-digit",
+  minute:"2-digit",
+  second:"2-digit",
+  hour12:false
+});
+
+const dateFmt = new Intl.DateTimeFormat("sq-AL",{
+  timeZone:"Europe/Vienna",
+  weekday:"long",
+  day:"numeric",
+  month:"long",
+  year:"numeric"
+});
+
+function updateClock(){
+  const now=new Date();
+  document.getElementById("clock").textContent=timeFmt.format(now);
+  document.getElementById("date").textContent=dateFmt.format(now);
+}
+
+updateClock();
+setInterval(updateClock,1000);
+
+/* VALËT DEKORATIVE */
+document.querySelectorAll(".wave").forEach((el,i)=>{
+  for(let n=0;n<43;n++){
+    const bar=document.createElement("b");
+    bar.style.setProperty("--h",
+      (5+((n*17+i*13)%18))+"px");
+    el.appendChild(bar);
+  }
+});
+
+/* RADIODEÇANI */
+const barwrap=document.querySelector(".bars");
+
+for(let i=0;i<35;i++){
+  const bar=document.createElement("b");
+  bar.style.setProperty("--h",(7+(i*13)%28)+"px");
+  bar.style.setProperty("--delay",(i*37%700)+"ms");
+  barwrap.appendChild(bar);
+}
+
+const radio=document.getElementById("live");
+const radioPanel=document.querySelector(".radio-section");
+const radioStatus=document.getElementById("radioStatus");
+
+radio.addEventListener("playing",()=>{
+  radioPanel.classList.add("playing");
+  radioStatus.textContent="Radio po luan";
+});
+
+radio.addEventListener("pause",()=>{
+  radioPanel.classList.remove("playing");
+  radioStatus.textContent="Radio e ndalur";
+});
+
+radio.addEventListener("waiting",()=>{
+  radioStatus.textContent="Duke u lidhur me radion...";
+});
+
+radio.addEventListener("error",()=>{
+  radioPanel.classList.remove("playing");
+  radioStatus.textContent="Stream-i nuk u hap. Provo përsëri.";
+});
+
+/* YOUTUBE PLAYER */
+const PLAYLIST_ID="PLpuLkFt2o8hGOmTSaOAFJ_J8lFTxxPvUn";
+const FIRST_VIDEO="CEP7am6g2pM";
+
+let nakiPlayer=null;
+let nakiVideoIds=[];
+
+const playlistArea=document.getElementById("nakiPlaylist");
+const playlistStatus=document.getElementById("playlistStatus");
+
+function onYouTubeIframeAPIReady(){
+  nakiPlayer=new YT.Player("nakiYouTubePlayer",{
+    width:"100%",
+    height:"100%",
+    videoId:FIRST_VIDEO,
+    playerVars:{
+      listType:"playlist",
+      list:PLAYLIST_ID,
+      playsinline:1,
+      rel:0
+    },
+    events:{
+      onReady:onNakiReady,
+      onStateChange:onNakiStateChange,
+      onError:onNakiError
+    }
+  });
+}
+
+function onNakiReady(){
+  // Ngarkon playlistën pa nisur automatikisht zërin.
+  nakiPlayer.cuePlaylist({
+    listType:"playlist",
+    list:PLAYLIST_ID,
+    index:0
+  });
+}
+
+function onNakiStateChange(event){
+  if(event.data===YT.PlayerState.CUED ||
+     event.data===YT.PlayerState.PLAYING){
+    refreshNakiPlaylist();
+    markActiveVideo();
+  }
+}
+
+function onNakiError(event){
+  playlistStatus.textContent=
+    "Kjo video nuk mund të luhet këtu. Provo një tjetër.";
+}
+
+function refreshNakiPlaylist(){
+  if(!nakiPlayer || !nakiPlayer.getPlaylist) return;
+
+  const ids=nakiPlayer.getPlaylist() || [];
+  if(!ids.length) return;
+
+  const same=
+    ids.length===nakiVideoIds.length &&
+    ids.every((id,i)=>id===nakiVideoIds[i]);
+
+  if(same) return;
+
+  nakiVideoIds=ids;
+  playlistArea.replaceChildren();
+  playlistStatus.textContent=
+    "Zgjidh një kopertinë për ta dëgjuar në player.";
+
+  ids.forEach((id,index)=>{
+    const btn=document.createElement("button");
+    btn.type="button";
+    btn.className="video-card";
+
+    const img=document.createElement("img");
+    img.src="https://i.ytimg.com/vi/"+id+"/mqdefault.jpg";
+    img.loading="lazy";
+    img.alt="Kopertina e videos "+(index+1);
+
+    const label=document.createElement("span");
+    label.textContent="▶ Video "+(index+1);
+
+    btn.append(img,label);
+    btn.addEventListener("click",()=>playNakiVideo(index));
+
+    playlistArea.appendChild(btn);
+  });
+
+  markActiveVideo();
+}
+
+function playNakiVideo(index){
+  if(!nakiPlayer || !nakiVideoIds[index]) return;
+
+  nakiPlayer.playVideoAt(index);
+
+  document.getElementById("youtube").scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
+
+  markActiveVideo(index);
+}
+
+function markActiveVideo(forcedIndex){
+  if(!nakiPlayer) return;
+
+  const index=Number.isInteger(forcedIndex)
+    ?forcedIndex
+    :nakiPlayer.getPlaylistIndex();
+
+  playlistArea.querySelectorAll(".video-card")
+    .forEach((btn,i)=>{
+      btn.classList.toggle("active",i===index);
+    });
+}
+
+/* Rifreskim i kufizuar nëse playlist-a ngarkohet me vonesë */
+let playlistAttempts=0;
+
+const playlistCheck=setInterval(()=>{
+  playlistAttempts++;
+  if(nakiVideoIds.length || playlistAttempts>=20){
+    clearInterval(playlistCheck);
+    if(!nakiVideoIds.length){
+      playlistStatus.textContent=
+        "Lista automatike nuk u kthye nga YouTube. " +
+        "Përdor kontrollet e playlistës në player " +
+        "ose butonin e playlistës më poshtë.";
+    }
+    return;
+  }
+  refreshNakiPlaylist();
+},1500);
+
+/* Ngarkimi i YouTube API */
+const ytScript=document.createElement("script");
+ytScript.src="https://www.youtube.com/iframe_api";
+ytScript.async=true;
+document.head.appendChild(ytScript);
+</script>
+
+</body>
+</html>
