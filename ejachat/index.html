@@ -178,10 +178,19 @@ body{
 }
 
 .song-title{
+    display:block;
+    color:inherit;
+    text-decoration:underline;
     margin-top:6px;
     font-weight:bold;
     font-size:15px;
     line-height:1.45;
+}
+
+.radio-player{
+    display:block;
+    width:100%;
+    margin-top:14px;
 }
 
 .radio-button{
@@ -403,13 +412,13 @@ body{
 
         <div class="song">
 
-            <small>Tani në Radio</small>
+            <small>Këngë e zgjedhur</small>
 
-            <div class="song-title">
+            <a class="song-title" href="https://www.youtube.com/results?search_query=NAKI+Vec+Ti+Ma+Ndez+Zemren" target="_blank" rel="noopener">
                 NAKI
                 <br>
                 Veç Ti Ma Ndez Zemrën
-            </div>
+            </a>
 
             <small>
                 Official Song 2026
@@ -417,11 +426,11 @@ body{
 
         </div>
 
-        <a
-            class="radio-button"
-            href="https://www.radiodeqani.com"
-            target="_blank">
-            ▶ RadioDeçani
+        <audio class="radio-player" controls preload="none" aria-label="RadioDeçani Live">
+            <source src="https://mars.streamerr.co/radiodeqani/stream" type="audio/mpeg">
+        </audio>
+        <a class="radio-button" href="https://radiodeqani.com/" target="_blank" rel="noopener">
+            Hap RadioDeçani
         </a>
 
     </div>
