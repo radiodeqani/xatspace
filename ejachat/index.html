@@ -452,8 +452,6 @@ body{
 @media (max-width:680px) {
     .quick-controls #song-select {width:105px;max-width:105px}
 }
-#song-player{display:block;width:100%;height:200px;border:0;border-radius:6px;margin-top:8px}
-#song-player:not([hidden]) + .track-list{max-height:160px}
 </style>
 </head>
 
@@ -629,10 +627,7 @@ body{
 
         <section id="songs-panel" hidden>
             <h2>♫ Këngët e NAKI-t</h2>
-            <p id="song-help" hidden>Zgjidh këngën lart djathtas. Nëse player-i nuk hapet, shtyp YouTube sipër për adresën e videos.</p>
-            <iframe id="song-player" title="Videot e NAKI-t" hidden
-                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <p id="song-help" hidden>Zgjidh këngën nga menuja lart djathtas. Shtyp YouTube sipër për adresën e videos.</p>
             <ol class="track-list" id="track-list"></ol>
         </section>
     </div>
@@ -665,7 +660,6 @@ const selectedSong = document.querySelector('#selected-song');
 const songsButton = document.querySelector('#songs-view');
 const songsPanel = document.querySelector('#songs-panel');
 const trackList = document.querySelector('#track-list');
-const songPlayer = document.querySelector('#song-player');
 const playSong = document.querySelector('#play-song');
 const songHelp = document.querySelector('#song-help');
 const insideXat = window.self !== window.top;
@@ -695,7 +689,7 @@ for (const option of songSelect.options) {
         updateSelectedSong();
         if (insideXat) {
             event.preventDefault();
-            loadSongPlayer();
+            showVideoLink();
         }
     });
     item.append(link);
@@ -742,8 +736,6 @@ radioButton.addEventListener('click', async () => {
         radio.pause();
         return;
     }
-    songPlayer.removeAttribute('src');
-    songPlayer.hidden = true;
     try {
         await radio.play();
     } catch (error) {
@@ -755,23 +747,11 @@ function stepTrack(direction) {
     const total = songSelect.options.length;
     songSelect.selectedIndex = (songSelect.selectedIndex + direction + total) % total;
     updateSelectedSong();
-    loadSongPlayer();
 }
 
 previous.addEventListener('click', () => stepTrack(-1));
 next.addEventListener('click', () => stepTrack(1));
 search.addEventListener('input', filterPanels);
-function loadSongPlayer() {
-    if (location.protocol !== 'https:' && location.protocol !== 'http:') {
-        showVideoLink();
-        return;
-    }
-    const id = songSelect.selectedOptions[0].dataset.videoId;
-    radio.pause();
-    songPlayer.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&playsinline=1&rel=0';
-    songPlayer.hidden = false;
-}
-
 function showVideoLink() {
     const id = songSelect.selectedOptions[0].dataset.videoId;
     const url = 'https://www.youtube.com/watch?v=' + id;
@@ -791,7 +771,6 @@ playSong.addEventListener('click', showVideoLink);
 songSelect.addEventListener('change', () => {
     updateSelectedSong();
     if (showingVideoLink) showVideoLink();
-    else loadSongPlayer();
 });
 updateSelectedSong();
 </script>
