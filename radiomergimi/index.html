@@ -13,17 +13,37 @@ body {
     font: 1rem/1.5 system-ui, sans-serif;
     color-scheme: dark;
 }
-main { width: min(100% - 24px, 480px); margin: 24px auto }
+/* The chat occupies the space between the two panels on wide screens. */
+main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+    width: min(100% - 24px, 480px);
+    margin-inline: auto;
+    padding-block: 84px 16px;
+    pointer-events: none;
+}
+@media (min-width: 720px) {
+    main {
+        grid-template-columns: minmax(215px, 275px) minmax(0, 1fr) minmax(215px, 275px);
+        width: min(100% - 32px, 1320px);
+        padding-top: 123px;
+    }
+    #contacts-panel { grid-column: 3 }
+}
 section {
     background: #13223c;
     border: 1px solid #354969;
     border-radius: 16px;
-    padding: clamp(14px, 5vw, 24px);
+    padding: clamp(14px, 2vw, 20px);
+    min-width: 0;
+    overflow-wrap: anywhere;
+    pointer-events: auto;
 }
-section + section { margin-top: 12px }
 header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-bottom: 16px }
 h1, h2 { margin: 0 }
-h1 { font-size: clamp(1.35rem, 6vw, 2rem) }
+h1 { font-size: clamp(1.25rem, 3vw, 1.5rem) }
 h2 { font-size: 1.15rem }
 .live { color: #ffda84; font-size: .85rem; font-weight: 700 }
 audio { display: block; width: 100%; min-height: 48px }
@@ -44,16 +64,4 @@ a:focus-visible, audio:focus-visible { outline: 2px solid #ffde93; outline-offse
         </header>
         <audio controls preload="none" aria-label="Radio Mergimi live"
                src="https://radio.radiomergimi.com:8114/stream"></audio>
-        <a class="stream" href="https://radio.radiomergimi.com/cp/widgets/player/single/?p=8114">Hape player-in zyrtar</a>
-    </section>
-    <section aria-labelledby="contact-title">
-        <h2 id="contact-title">Kontaktet</h2>
-        <ul>
-            <li><a href="viber://chat?number=%2B33766628476">Viber · +33 766 628 476</a></li>
-            <li><a href="mailto:info@radiomergimi.com">Email · info@radiomergimi.com</a></li>
-            <li><a href="https://radiomergimi.com/kontakt/">Formulari i kontaktit</a></li>
-        </ul>
-    </section>
-</main>
-</body>
-</html>
+        <a class="stream" href="https://radio.radiome
