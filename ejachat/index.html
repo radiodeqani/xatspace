@@ -443,8 +443,6 @@ body{
     color:#fff;
     text-align:center;
 }
-#song-video {width:100%;aspect-ratio:16/9;height:auto;border:0;margin-top:8px}
-#song-video:not([hidden]) + .track-list {max-height:200px}
 </style>
 </head>
 
@@ -559,7 +557,7 @@ body{
     </select>
     <button id="previous-track" type="button" aria-label="Kënga e mëparshme" hidden>‹</button>
     <button id="next-track" type="button" aria-label="Kënga tjetër" hidden>›</button>
-    <button id="play-song" type="button" hidden>▶ Kënga</button>
+    <button id="play-song" type="button" hidden>YouTube</button>
     <input id="frame-search" type="search" aria-label="Kërko në panel" placeholder="Kërko emoji…">
     <output id="radio-error" hidden>Radioja nuk u lidh. Provo përsëri.</output>
 </div>
@@ -618,9 +616,7 @@ body{
 
         <section id="songs-panel" hidden>
             <h2>♫ Këngët e NAKI-t</h2>
-            <iframe id="song-video" hidden title="Player i këngëve të NAKI-t"
-                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <p id="song-help" hidden>Shtyp YouTube sipër. Brenda xat, kopjo adresën që shfaqet te fusha e kërkimit dhe hape në një skedë të re.</p>
             <ol class="track-list" id="track-list"></ol>
         </section>
         <section id="smilies-panel">
@@ -694,7 +690,9 @@ const songsPanel = document.querySelector('#songs-panel');
 const smiliesPanel = document.querySelector('#smilies-panel');
 const trackList = document.querySelector('#track-list');
 const playSong = document.querySelector('#play-song');
-const songVideo = document.querySelector('#song-video');
+const songHelp = document.querySelector('#song-help');
+const insideXat = window.self !== window.top;
+let showingVideoLink = false;
 const search = document.querySelector('#frame-search');
 const previous = document.querySelector('#previous-track');
 const next = document.querySelector('#next-track');
@@ -723,6 +721,9 @@ function showSongs(show) {
     next.hidden = !show;
     songsPanel.hidden = !show;
     smiliesPanel.hidden = show;
+    showingVideoLink = false;
+    search.readOnly = false;
+    songHelp.hidden = !show || !insideXat;
     search.value = '';
     search.placeholder = show ? 'Kërko këngë…' : 'Kërko emoji…';
     filterPanels();
@@ -751,8 +752,6 @@ radioButton.addEventListener('click', async () => {
         radio.pause();
         return;
     }
-    songVideo.removeAttribute('src');
-    songVideo.hidden = true;
     try {
         await radio.play();
     } catch (error) {
@@ -769,16 +768,26 @@ function stepTrack(direction) {
 previous.addEventListener('click', () => stepTrack(-1));
 next.addEventListener('click', () => stepTrack(1));
 search.addEventListener('input', filterPanels);
-function playSelectedSong() {
-    updateSelectedSong();
+function showVideoLink() {
     const id = songSelect.selectedOptions[0].dataset.videoId;
-    radio.pause();
-    songVideo.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&playsinline=1';
-    songVideo.hidden = false;
+    const url = 'https://www.youtube.com/watch?v=' + id;
+    if (!insideXat) {
+        window.open(url, '_blank', 'noopener');
+        return;
+    }
+    showingVideoLink = true;
+    search.readOnly = true;
+    search.value = url;
+    search.focus();
+    search.select();
+    songHelp.hidden = false;
 }
 
-playSong.addEventListener('click', playSelectedSong);
-songSelect.addEventListener('change', playSelectedSong);
+playSong.addEventListener('click', showVideoLink);
+songSelect.addEventListener('change', () => {
+    updateSelectedSong();
+    if (showingVideoLink) showVideoLink();
+});
 updateSelectedSong();
 </script>
 </body>
