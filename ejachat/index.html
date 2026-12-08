@@ -387,16 +387,20 @@ body{
     cursor:pointer;
 }
 .quick-controls button {white-space:nowrap}
-.quick-controls .frame-title {
-    flex:1;
+.frame-title {
+    position:fixed;
+    top:67px;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:12;
     margin:0;
+    padding:0 12px;
+    border-radius:5px;
+    background:#10254d;
     color:#ffdf80;
-    text-align:center;
-    font:700 17px/23px Arial,sans-serif;
+    font:700 15px/21px Arial,sans-serif;
     white-space:nowrap;
-}
-@media (max-width:680px) {
-    .quick-controls .frame-title {font-size:12px}
+    pointer-events:none;
 }
 .quick-controls button[aria-pressed="true"] {background:#e4a900;color:#071237}
 .quick-controls [hidden], .right-panel [hidden] {display:none!important}
@@ -440,6 +444,8 @@ body{
 
 <body>
 
+<h1 class="frame-title">EjaChat · RadioDeçani</h1>
+
 <div class="quick-controls" aria-label="Radio dhe këngët">
     <button id="radio-toggle" type="button" aria-pressed="false">▶ RadioDeçani</button>
     <button id="songs-view" type="button" aria-controls="songs-panel" aria-pressed="false">♫ Këngët</button>
@@ -453,7 +459,6 @@ body{
     </select>
     <button id="previous-track" type="button" aria-label="Kënga e mëparshme" hidden>‹</button>
     <button id="next-track" type="button" aria-label="Kënga tjetër" hidden>›</button>
-    <h1 class="frame-title">EjaChat</h1>
     <input id="frame-search" type="search" aria-label="Kërko në panel" placeholder="Kërko emoji…">
     <output id="radio-error" hidden>Radioja nuk u lidh. Provo përsëri.</output>
 </div>
@@ -461,15 +466,7 @@ body{
 
 <div class="frame">
 
-    <!-- SIPËR -->
-    <div class="topbar">
 
-        <div class="brand">
-            🎧 <span>EjaChat</span> • RadioDeçani
-        </div>
-
-
-    </div>
 
 
     <!-- MAJTAS -->
