@@ -386,6 +386,16 @@ body{
     cursor:pointer;
 }
 .quick-controls button {white-space:nowrap}
+.quick-controls button[aria-pressed="true"] {background:#e4a900;color:#071237}
+.quick-controls [hidden], .right-panel [hidden] {display:none!important}
+.track-list {margin:14px 0 0;padding-left:22px;line-height:1.55}
+.track-list li {margin:7px 0}
+.track-list li[aria-current="true"] {color:#ffd76b;font-weight:bold}
+@media (max-width:560px) {
+    .quick-controls {gap:4px}
+    .quick-controls button,.quick-controls select {font-size:11px;padding:0 3px}
+    .quick-controls select {width:105px}
+}
 .quick-controls select {width:225px;min-width:0}
 .quick-controls output {
     position:absolute;
@@ -403,7 +413,9 @@ body{
 
 <div class="quick-controls" aria-label="Radio dhe këngët">
     <button id="radio-toggle" type="button" aria-pressed="false">▶ RadioDeçani</button>
-    <select id="song-select" aria-label="Zgjidh këngën e NAKI-t">
+    <button id="songs-view" type="button" aria-controls="songs-panel" aria-pressed="false">♫ Këngët</button>
+    <button id="smilies-view" type="button" aria-controls="smilies-panel" aria-pressed="true">😊 Smilies</button>
+    <select id="song-select" hidden aria-label="Zgjidh këngën e NAKI-t">
         <option value="Veç Ti Ma Ndez Zemrën">Veç Ti Ma Ndez Zemrën</option>
         <option value="Edhe Një Jetë Me Ty">Edhe Një Jetë Me Ty</option>
         <option value="Nata Ju Bo Ditë">Nata Ju Bo Ditë</option>
@@ -423,19 +435,6 @@ body{
             🎧 <span>EjaChat</span> • RadioDeçani
         </div>
 
-        <div class="menu">
-            <button>Smilies</button>
-            <button>Pawns</button>
-            <button>Radio</button>
-            <button>DJ</button>
-            <button>Këngët</button>
-        </div>
-
-        <input
-            class="search"
-            type="text"
-            placeholder="Kërko..."
-        >
 
     </div>
 
@@ -486,6 +485,11 @@ body{
     <!-- DJATHTAS -->
     <div class="right-panel">
 
+        <section id="songs-panel" hidden>
+            <h2>♫ Këngët e NAKI-t</h2>
+            <ol class="track-list" id="track-list"></ol>
+        </section>
+        <section id="smilies-panel">
         <h2>😎 Smilies</h2>
 
         <div class="smiles">
@@ -522,6 +526,7 @@ body{
 
         </div>
 
+        </section>
     </div>
 
 
@@ -549,6 +554,35 @@ const radioButton = document.querySelector('#radio-toggle');
 const radioError = document.querySelector('#radio-error');
 const songSelect = document.querySelector('#song-select');
 const selectedSong = document.querySelector('#selected-song');
+const songsButton = document.querySelector('#songs-view');
+const smiliesButton = document.querySelector('#smilies-view');
+const songsPanel = document.querySelector('#songs-panel');
+const smiliesPanel = document.querySelector('#smilies-panel');
+const trackList = document.querySelector('#track-list');
+
+for (const option of songSelect.options) {
+    const item = document.createElement('li');
+    item.textContent = option.textContent;
+    trackList.append(item);
+}
+
+function showSongs(show) {
+    songsButton.setAttribute('aria-pressed', String(show));
+    smiliesButton.setAttribute('aria-pressed', String(!show));
+    songSelect.hidden = !show;
+    songsPanel.hidden = !show;
+    smiliesPanel.hidden = show;
+}
+
+function updateSelectedSong() {
+    selectedSong.textContent = songSelect.value;
+    for (const [index, item] of Array.from(trackList.children).entries()) {
+        item.setAttribute('aria-current', String(index === songSelect.selectedIndex));
+    }
+}
+
+songsButton.addEventListener('click', () => showSongs(true));
+smiliesButton.addEventListener('click', () => showSongs(false));
 
 function updateRadioButton() {
     radioButton.textContent = radio.paused ? '▶ RadioDeçani' : '⏸ RadioDeçani';
@@ -570,9 +604,8 @@ radioButton.addEventListener('click', async () => {
         updateRadioButton();
     }
 });
-songSelect.addEventListener('change', () => {
-    selectedSong.textContent = songSelect.value;
-});
+songSelect.addEventListener('change', updateSelectedSong);
+updateSelectedSong();
 </script>
 </body>
 </html>
