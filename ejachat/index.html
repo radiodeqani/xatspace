@@ -121,7 +121,7 @@ body{
 .left-panel{
     position:absolute;
 
-    top:91px;
+    top:123px;
     left:0;
 
     width:275px;
@@ -230,7 +230,7 @@ body{
 .right-panel{
     position:absolute;
 
-    top:91px;
+    top:123px;
     right:0;
 
     width:275px;
@@ -363,7 +363,7 @@ body{
 
  .quick-controls {
     position:fixed;
-    top:90px;
+    top:116px;
     left:50%;
     transform:translateX(-50%);
     z-index:10;
@@ -387,6 +387,17 @@ body{
     cursor:pointer;
 }
 .quick-controls button {white-space:nowrap}
+.quick-controls .frame-title {
+    flex:1;
+    margin:0;
+    color:#ffdf80;
+    text-align:center;
+    font:700 17px/23px Arial,sans-serif;
+    white-space:nowrap;
+}
+@media (max-width:680px) {
+    .quick-controls .frame-title {font-size:12px}
+}
 .quick-controls button[aria-pressed="true"] {background:#e4a900;color:#071237}
 .quick-controls [hidden], .right-panel [hidden] {display:none!important}
 .track-list {margin:14px 0 0;padding-left:22px;line-height:1.55}
@@ -442,6 +453,7 @@ body{
     </select>
     <button id="previous-track" type="button" aria-label="Kënga e mëparshme" hidden>‹</button>
     <button id="next-track" type="button" aria-label="Kënga tjetër" hidden>›</button>
+    <h1 class="frame-title">EjaChat</h1>
     <input id="frame-search" type="search" aria-label="Kërko në panel" placeholder="Kërko emoji…">
     <output id="radio-error" hidden>Radioja nuk u lidh. Provo përsëri.</output>
 </div>
