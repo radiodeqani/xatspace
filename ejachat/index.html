@@ -443,9 +443,6 @@ body{
     color:#fff;
     text-align:center;
 }
-.track-list a {color:inherit;text-underline-offset:2px}
-.left-panel audio {width:100%;margin-top:16px}
-#catalog-panel[hidden], #radio-live[hidden] {display:none!important}
 </style>
 </head>
 
@@ -456,7 +453,7 @@ body{
 <div class="quick-controls" aria-label="Radio dhe këngët">
     <button id="radio-toggle" type="button" aria-pressed="false">▶ RadioDeçani</button>
     <button id="songs-view" type="button" aria-controls="songs-panel" aria-pressed="false">♫ Këngët</button>
-    <button id="play-song" type="button" hidden>YouTube</button>
+    <button id="smilies-view" type="button" aria-controls="smilies-panel" aria-pressed="true">😊 Smilies</button>
     <select id="song-select" hidden aria-label="Zgjidh këngën e NAKI-t">
         <option data-video-id="lkNQxHUrVjw">NAKI – SHPRESA Në çdo jetë të zgjedh ty</option>
         <option data-video-id="cRYR5UEz4Ug">Naki - O Shpirt i Jem</option>
@@ -560,11 +557,11 @@ body{
     </select>
     <button id="previous-track" type="button" aria-label="Kënga e mëparshme" hidden>‹</button>
     <button id="next-track" type="button" aria-label="Kënga tjetër" hidden>›</button>
-
-    <input id="frame-search" type="search" aria-label="Kërko në panel" placeholder="Kërko këngë…" hidden>
+    <button id="play-song" type="button" hidden>YouTube</button>
+    <input id="frame-search" type="search" aria-label="Kërko në panel" placeholder="Kërko emoji…">
     <output id="radio-error" hidden>Radioja nuk u lidh. Provo përsëri.</output>
 </div>
-
+<audio id="radio-live" preload="none" src="https://mars.streamerr.co/radiodeqani/stream"></audio>
 
 <div class="frame">
 
@@ -605,7 +602,6 @@ body{
 
         
 
-        <audio id="radio-live" controls hidden aria-label="RadioDeçani Live" preload="none" src="https://mars.streamerr.co/radiodeqani/stream"></audio>
     </div>
 
 
@@ -616,12 +612,50 @@ body{
 
 
     <!-- DJATHTAS -->
-    <div class="right-panel" id="catalog-panel" hidden>
+    <div class="right-panel">
 
         <section id="songs-panel" hidden>
             <h2>♫ Këngët e NAKI-t</h2>
             <p id="song-help" hidden>Shtyp YouTube sipër. Brenda xat, kopjo adresën që shfaqet te fusha e kërkimit dhe hape në një skedë të re.</p>
             <ol class="track-list" id="track-list"></ol>
+        </section>
+        <section id="smilies-panel">
+        <h2>😎 Smilies</h2>
+
+        <div class="smiles">
+
+            <div class="smile">
+                <div class="emoji">❤️</div>
+                <span>Dashuri</span>
+            </div>
+
+            <div class="smile">
+                <div class="emoji">😂</div>
+                <span>Qeshje</span>
+            </div>
+
+            <div class="smile">
+                <div class="emoji">🔥</div>
+                <span>Fire</span>
+            </div>
+
+            <div class="smile">
+                <div class="emoji">👑</div>
+                <span>King</span>
+            </div>
+
+            <div class="smile">
+                <div class="emoji">🎶</div>
+                <span>Muzikë</span>
+            </div>
+
+            <div class="smile">
+                <div class="emoji">🥳</div>
+                <span>Party</span>
+            </div>
+
+        </div>
+
         </section>
     </div>
 
@@ -651,7 +685,9 @@ const radioError = document.querySelector('#radio-error');
 const songSelect = document.querySelector('#song-select');
 const selectedSong = document.querySelector('#selected-song');
 const songsButton = document.querySelector('#songs-view');
+const smiliesButton = document.querySelector('#smilies-view');
 const songsPanel = document.querySelector('#songs-panel');
+const smiliesPanel = document.querySelector('#smilies-panel');
 const trackList = document.querySelector('#track-list');
 const playSong = document.querySelector('#play-song');
 const songHelp = document.querySelector('#song-help');
@@ -660,10 +696,11 @@ let showingVideoLink = false;
 const search = document.querySelector('#frame-search');
 const previous = document.querySelector('#previous-track');
 const next = document.querySelector('#next-track');
+const smileCards = smiliesPanel.querySelectorAll('.smile');
 
 function filterPanels() {
     const query = search.value.trim().toLocaleLowerCase('sq');
-    const items = trackList.children;
+    const items = songsPanel.hidden ? smileCards : trackList.children;
     for (const item of items) {
         item.hidden = !item.textContent.toLocaleLowerCase('sq').includes(query);
     }
@@ -671,38 +708,24 @@ function filterPanels() {
 
 for (const option of songSelect.options) {
     const item = document.createElement('li');
-    const index = option.index;
-    const link = document.createElement('a');
-    link.textContent = option.textContent;
-    link.href = 'https://www.youtube.com/watch?v=' + option.dataset.videoId;
-    link.target = '_blank';
-    link.rel = 'noopener';
-    link.addEventListener('click', (event) => {
-        songSelect.selectedIndex = index;
-        updateSelectedSong();
-        if (insideXat) {
-            event.preventDefault();
-            showVideoLink();
-        }
-    });
-    item.append(link);
+    item.textContent = option.textContent;
     trackList.append(item);
 }
 
 function showSongs(show) {
     songsButton.setAttribute('aria-pressed', String(show));
+    smiliesButton.setAttribute('aria-pressed', String(!show));
     songSelect.hidden = !show;
     playSong.hidden = !show;
     previous.hidden = !show;
     next.hidden = !show;
     songsPanel.hidden = !show;
-    document.querySelector('#catalog-panel').hidden = !show;
-    search.hidden = !show;
+    smiliesPanel.hidden = show;
     showingVideoLink = false;
     search.readOnly = false;
     songHelp.hidden = !show || !insideXat;
     search.value = '';
-    search.placeholder = 'Kërko këngë…';
+    search.placeholder = show ? 'Kërko këngë…' : 'Kërko emoji…';
     filterPanels();
 }
 
@@ -713,7 +736,8 @@ function updateSelectedSong() {
     }
 }
 
-songsButton.addEventListener('click', () => showSongs(songsPanel.hidden));
+songsButton.addEventListener('click', () => showSongs(true));
+smiliesButton.addEventListener('click', () => showSongs(false));
 
 function updateRadioButton() {
     radioButton.textContent = radio.paused ? '▶ RadioDeçani' : '⏸ RadioDeçani';
@@ -723,7 +747,6 @@ function updateRadioButton() {
 radio.addEventListener('play', updateRadioButton);
 radio.addEventListener('pause', updateRadioButton);
 radioButton.addEventListener('click', async () => {
-    radio.hidden = false;
     radioError.hidden = true;
     if (!radio.paused) {
         radio.pause();
