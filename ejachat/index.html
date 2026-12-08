@@ -428,7 +428,6 @@ body{
     color:white;
     padding:0 8px;
 }
-.quick-controls input::placeholder {color:#ced9f3}
 @media (max-width:680px) {
     .quick-controls {gap:3px;padding:0 4px}
     .quick-controls select {width:95px}
@@ -448,7 +447,7 @@ body{
 #catalog-panel[hidden], #radio-live[hidden] {display:none!important}
 /* Këngët dhe kërkimi qëndrojnë në skajin e djathtë të rreshtit aktiv. */
 .quick-controls #song-select {margin-left:auto;width:220px;max-width:220px}
-.quick-controls #song-select:not([hidden]) + #frame-search {margin-left:0}
+.quick-controls #song-select:not([hidden]) + #song-url {margin-left:0}
 @media (max-width:680px) {
     .quick-controls #song-select {width:105px;max-width:105px}
 }
@@ -576,7 +575,7 @@ body{
         <option data-video-id="7Xm13FbtHSk">naki - Nuk Du Lule, Nuk Du Pasuri</option>
         <option data-video-id="bh3fJJNcqSE">naki – M’La N’Errësinë Teme</option>
     </select>
-    <input id="frame-search" type="search" aria-label="Kërko në panel" placeholder="Kërko këngë…" hidden>
+    <input id="song-url" type="url" aria-label="Linku i këngës së zgjedhur" readonly hidden>
     <output id="radio-error" hidden>Radioja nuk u lidh. Provo përsëri.</output>
 </div>
 
@@ -635,7 +634,7 @@ body{
 
         <section id="songs-panel" hidden>
             <h2>♫ Këngët e NAKI-t</h2>
-            <p id="song-help" hidden>Zgjidh këngën lart djathtas. Nëse xat nuk hap skedën, kopjo adresën nga fusha sipër.</p>
+            <p id="song-help" hidden>Zgjidh një këngë nga lista ose menyja sipër. Linku shfaqet në fushën lart djathtas.</p>
             <ol class="track-list" id="track-list"></ol>
             <a id="selected-youtube" class="selected-youtube" target="_blank" rel="noopener"></a>
         </section>
@@ -673,18 +672,9 @@ const playSong = document.querySelector('#play-song');
 const songHelp = document.querySelector('#song-help');
 const insideXat = window.self !== window.top;
 const selectedYouTube = document.querySelector('#selected-youtube');
-let showingVideoLink = false;
-const search = document.querySelector('#frame-search');
+const songUrl = document.querySelector('#song-url');
 const previous = document.querySelector('#previous-track');
 const next = document.querySelector('#next-track');
-
-function filterPanels() {
-    const query = search.value.trim().toLocaleLowerCase('sq');
-    const items = trackList.children;
-    for (const item of items) {
-        item.hidden = !item.textContent.toLocaleLowerCase('sq').includes(query);
-    }
-}
 
 for (const option of songSelect.options) {
     const item = document.createElement('li');
@@ -694,11 +684,10 @@ for (const option of songSelect.options) {
     link.href = 'https://www.youtube.com/watch?v=' + option.dataset.videoId;
     link.target = '_blank';
     link.rel = 'noopener';
-    link.addEventListener('click', () => {
+    link.addEventListener('click', (event) => {
+        event.preventDefault();
         songSelect.selectedIndex = index;
         updateSelectedSong();
-        if (insideXat) offerCopy();
-
     });
     item.append(link);
     trackList.append(item);
@@ -712,19 +701,15 @@ function showSongs(show) {
     next.hidden = !show;
     songsPanel.hidden = !show;
     document.querySelector('#catalog-panel').hidden = !show;
-    search.hidden = !show;
-    showingVideoLink = false;
-    search.readOnly = false;
+    songUrl.hidden = !show;
     songHelp.hidden = !show || !insideXat;
-    search.value = '';
-    search.placeholder = 'Kërko këngë…';
-    filterPanels();
 }
 
 function updateSelectedSong() {
     const option = songSelect.selectedOptions[0];
     selectedSong.textContent = option.textContent;
     selectedYouTube.href = 'https://www.youtube.com/watch?v=' + option.dataset.videoId;
+    songUrl.value = selectedYouTube.href;
     selectedYouTube.textContent = '▶ YouTube · ' + option.textContent;
     for (const [index, item] of Array.from(trackList.children).entries()) {
         item.setAttribute('aria-current', String(index === songSelect.selectedIndex));
@@ -762,28 +747,19 @@ function stepTrack(direction) {
 
 previous.addEventListener('click', () => stepTrack(-1));
 next.addEventListener('click', () => stepTrack(1));
-search.addEventListener('input', filterPanels);
 function offerCopy() {
-    showingVideoLink = true;
-    search.readOnly = true;
-    search.value = selectedYouTube.href;
-    search.focus();
-    search.select();
+    songUrl.focus();
+    songUrl.select();
     songHelp.hidden = false;
 }
 
+songUrl.addEventListener('click', () => songUrl.select());
 selectedYouTube.addEventListener('click', () => {
     if (insideXat) offerCopy();
 });
 playSong.addEventListener('click', () => selectedYouTube.click());
 
 songSelect.addEventListener('change', () => {
-    if (showingVideoLink) {
-        showingVideoLink = false;
-        search.readOnly = false;
-        search.value = '';
-    }
-    filterPanels();
     updateSelectedSong();
     const item = trackList.children[songSelect.selectedIndex];
     if (item && !item.hidden) {
