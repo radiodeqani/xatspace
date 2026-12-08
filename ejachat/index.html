@@ -446,6 +446,12 @@ body{
 .track-list a {color:inherit;text-underline-offset:2px}
 .left-panel audio {width:100%;margin-top:16px}
 #catalog-panel[hidden], #radio-live[hidden] {display:none!important}
+/* Këngët dhe kërkimi qëndrojnë në skajin e djathtë të rreshtit aktiv. */
+.quick-controls #song-select {margin-left:auto;width:220px;max-width:220px}
+.quick-controls #song-select:not([hidden]) + #frame-search {margin-left:0}
+@media (max-width:680px) {
+    .quick-controls #song-select {width:105px;max-width:105px}
+}
 </style>
 </head>
 
@@ -457,6 +463,10 @@ body{
     <button id="radio-toggle" type="button" aria-pressed="false">▶ RadioDeçani</button>
     <button id="songs-view" type="button" aria-controls="songs-panel" aria-pressed="false">♫ Këngët</button>
     <button id="play-song" type="button" hidden>YouTube</button>
+
+    <button id="previous-track" type="button" aria-label="Kënga e mëparshme" hidden>‹</button>
+    <button id="next-track" type="button" aria-label="Kënga tjetër" hidden>›</button>
+
     <select id="song-select" hidden aria-label="Zgjidh këngën e NAKI-t">
         <option data-video-id="lkNQxHUrVjw">NAKI – SHPRESA Në çdo jetë të zgjedh ty</option>
         <option data-video-id="cRYR5UEz4Ug">Naki - O Shpirt i Jem</option>
@@ -558,9 +568,6 @@ body{
         <option data-video-id="7Xm13FbtHSk">naki - Nuk Du Lule, Nuk Du Pasuri</option>
         <option data-video-id="bh3fJJNcqSE">naki – M’La N’Errësinë Teme</option>
     </select>
-    <button id="previous-track" type="button" aria-label="Kënga e mëparshme" hidden>‹</button>
-    <button id="next-track" type="button" aria-label="Kënga tjetër" hidden>›</button>
-
     <input id="frame-search" type="search" aria-label="Kërko në panel" placeholder="Kërko këngë…" hidden>
     <output id="radio-error" hidden>Radioja nuk u lidh. Provo përsëri.</output>
 </div>
@@ -620,7 +627,7 @@ body{
 
         <section id="songs-panel" hidden>
             <h2>♫ Këngët e NAKI-t</h2>
-            <p id="song-help" hidden>Shtyp YouTube sipër. Brenda xat, kopjo adresën që shfaqet te fusha e kërkimit dhe hape në një skedë të re.</p>
+            <p id="song-help" hidden>Zgjidh këngën nga menuja lart djathtas. Shtyp YouTube sipër për adresën e videos.</p>
             <ol class="track-list" id="track-list"></ol>
         </section>
     </div>
