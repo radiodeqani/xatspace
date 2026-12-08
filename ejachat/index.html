@@ -454,6 +454,8 @@ body{
 }
 #song-player{display:block;width:100%;height:200px;border:0;border-radius:6px;margin-top:8px}
 #song-player:not([hidden]) + .track-list{max-height:160px}
+#direct-video{display:block;width:100%;aspect-ratio:16/9;background:#071237;margin-top:8px}
+#direct-video:not([hidden]) ~ .track-list{max-height:150px}
 </style>
 </head>
 
@@ -464,7 +466,7 @@ body{
 <div class="quick-controls" aria-label="Radio dhe këngët">
     <button id="radio-toggle" type="button" aria-pressed="false">▶ RadioDeçani</button>
     <button id="songs-view" type="button" aria-controls="songs-panel" aria-pressed="false">♫ Këngët</button>
-    <button id="play-song" type="button" hidden>▶ Playlist</button>
+    <button id="play-song" type="button" hidden>YouTube</button>
 
     <button id="previous-track" type="button" aria-label="Kënga e mëparshme" hidden>‹</button>
     <button id="next-track" type="button" aria-label="Kënga tjetër" hidden>›</button>
@@ -475,7 +477,7 @@ body{
         <option data-video-id="X0n0Spl61XA">NAKI - MOS MË KËRKO MË (Baladë Dashurie Duet) 💔 Official Audio</option>
         <option data-video-id="Jm_4BtIKL5o">NAKI – SHPRESA  | Ti je gjithë jeta ime</option>
         <option data-video-id="UU_bBg9wyzc">NAKI – SONTE NATA ËSHTË E JONA</option>
-        <option data-video-id="3imm7yuf5fw">NAKI – O Zemra Jem, A Ke Ma Fuqi</option>
+        <option data-video-id="3imm7yuf5fw" data-mp4="O_Zemra_Jem.mp4">NAKI – O Zemra Jem, A Ke Ma Fuqi</option>
         <option data-video-id="hu1EkcAotuk">NAKI – NJË ZEMËR, NJË FLAMUR</option>
         <option data-video-id="HPNbcaUBjos">NAKI – MOS M’PYET SA TË DUA</option>
         <option data-video-id="plbUyOjbhqg">NAKI – KUR JE TI AFËR MEJE</option>
@@ -629,8 +631,12 @@ body{
 
         <section id="songs-panel" hidden>
             <h2>♫ Këngët e NAKI-t</h2>
-            <p id="song-help" hidden>Shtyp Playlist sipër dhe provo Play te player-i i NAKI Royal.</p>
-            <iframe id="song-player" title="NAKI Official Songs" hidden allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <p id="song-help" hidden>Zgjidh këngën lart djathtas. Nëse player-i nuk hapet, shtyp YouTube sipër për adresën e videos.</p>
+            <iframe id="song-player" title="Videot e NAKI-t" hidden
+                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <video id="direct-video" hidden controls playsinline preload="none"></video>
+            <p id="direct-video-message" role="status" hidden></p>
             <ol class="track-list" id="track-list"></ol>
         </section>
     </div>
@@ -664,6 +670,14 @@ const songsButton = document.querySelector('#songs-view');
 const songsPanel = document.querySelector('#songs-panel');
 const trackList = document.querySelector('#track-list');
 const songPlayer = document.querySelector('#song-player');
+const directVideo = document.querySelector('#direct-video');
+const videoMessage = document.querySelector('#direct-video-message');
+
+function stopDirectVideo() {
+    directVideo.pause();
+    directVideo.hidden = true;
+    videoMessage.hidden = true;
+}
 const playSong = document.querySelector('#play-song');
 const songHelp = document.querySelector('#song-help');
 const insideXat = window.self !== window.top;
@@ -711,7 +725,7 @@ function showSongs(show) {
     search.hidden = !show;
     showingVideoLink = false;
     search.readOnly = false;
-    songHelp.hidden = !show;
+    songHelp.hidden = !show || !insideXat;
     search.value = '';
     search.placeholder = 'Kërko këngë…';
     filterPanels();
@@ -719,6 +733,7 @@ function showSongs(show) {
 
 function updateSelectedSong() {
     selectedSong.textContent = songSelect.value;
+    playSong.textContent = songSelect.selectedOptions[0].dataset.mp4 ? '▶ Video' : 'YouTube';
     for (const [index, item] of Array.from(trackList.children).entries()) {
         item.setAttribute('aria-current', String(index === songSelect.selectedIndex));
     }
@@ -742,6 +757,7 @@ radioButton.addEventListener('click', async () => {
     }
     songPlayer.removeAttribute('src');
     songPlayer.hidden = true;
+    stopDirectVideo();
     try {
         await radio.play();
     } catch (error) {
@@ -753,20 +769,64 @@ function stepTrack(direction) {
     const total = songSelect.options.length;
     songSelect.selectedIndex = (songSelect.selectedIndex + direction + total) % total;
     updateSelectedSong();
+    loadSongPlayer();
 }
 
 previous.addEventListener('click', () => stepTrack(-1));
 next.addEventListener('click', () => stepTrack(1));
 search.addEventListener('input', filterPanels);
 function loadSongPlayer() {
+    const file = songSelect.selectedOptions[0].dataset.mp4;
+    if (file) {
+        radio.pause();
+        songPlayer.removeAttribute('src');
+        songPlayer.hidden = true;
+        videoMessage.hidden = true;
+        if (directVideo.getAttribute('src') !== file) directVideo.src = file;
+        directVideo.hidden = false;
+        directVideo.play().catch((error) => {
+            if (error.name === 'AbortError' || directVideo.hidden) return;
+            videoMessage.textContent = error.name === 'NotAllowedError'
+                ? 'Shtyp ▶ Video në menunë sipër.'
+                : 'Kontrollo që O_Zemra_Jem.mp4 është ngarkuar pranë index.html.';
+            videoMessage.hidden = false;
+        });
+        return;
+    }
+    stopDirectVideo();
+    if (location.protocol !== 'https:' && location.protocol !== 'http:') {
+        showVideoLink();
+        return;
+    }
+    const id = songSelect.selectedOptions[0].dataset.videoId;
     radio.pause();
-    const url = 'https://www.youtube.com/embed/videoseries?list=PLpuLkFt2o8hGOmTSaOAFJ_J8lFTxxPvUn&enablejsapi=1&playsinline=1&rel=0';
-    if (songPlayer.getAttribute('src') !== url) songPlayer.src = url;
+    songPlayer.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&playsinline=1&rel=0';
     songPlayer.hidden = false;
 }
 
-playSong.addEventListener('click', loadSongPlayer);
-songSelect.addEventListener('change', updateSelectedSong);
+function showVideoLink() {
+    const id = songSelect.selectedOptions[0].dataset.videoId;
+    const url = 'https://www.youtube.com/watch?v=' + id;
+    if (!insideXat) {
+        window.open(url, '_blank', 'noopener');
+        return;
+    }
+    showingVideoLink = true;
+    search.readOnly = true;
+    search.value = url;
+    search.focus();
+    search.select();
+    songHelp.hidden = false;
+}
+
+playSong.addEventListener('click', () => {
+    if (songSelect.selectedOptions[0].dataset.mp4) loadSongPlayer();
+    else showVideoLink();
+});
+songSelect.addEventListener('change', () => {
+    updateSelectedSong();
+    loadSongPlayer();
+});
 updateSelectedSong();
 </script>
 </body>
