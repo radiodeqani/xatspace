@@ -443,6 +443,8 @@ body{
     color:#fff;
     text-align:center;
 }
+#song-video {width:100%;aspect-ratio:16/9;height:auto;border:0;margin-top:8px}
+#song-video:not([hidden]) + .track-list {max-height:200px}
 </style>
 </head>
 
@@ -455,108 +457,109 @@ body{
     <button id="songs-view" type="button" aria-controls="songs-panel" aria-pressed="false">♫ Këngët</button>
     <button id="smilies-view" type="button" aria-controls="smilies-panel" aria-pressed="true">😊 Smilies</button>
     <select id="song-select" hidden aria-label="Zgjidh këngën e NAKI-t">
-        <option>NAKI – SHPRESA Në çdo jetë të zgjedh ty</option>
-        <option>Naki - O Shpirt i Jem</option>
-        <option>NAKI - MOS MË KËRKO MË (Baladë Dashurie Duet) 💔 Official Audio</option>
-        <option>NAKI – SHPRESA  | Ti je gjithë jeta ime</option>
-        <option>NAKI – SONTE NATA ËSHTË E JONA</option>
-        <option>NAKI – O Zemra Jem, A Ke Ma Fuqi</option>
-        <option>NAKI – NJË ZEMËR, NJË FLAMUR</option>
-        <option>NAKI – MOS M’PYET SA TË DUA</option>
-        <option>NAKI – KUR JE TI AFËR MEJE</option>
-        <option>NAKI – Edhe Një Jetë Me Ty ❤️ (Pjesa 3)</option>
-        <option>NAKI – Zemra Digjet Veç Për Ty</option>
-        <option>NAKI — U Largova, Po S&#x27;Të Harrova</option>
-        <option>NAKI — Zemra S’Po Më Lëshon</option>
-        <option>NAKI — Ti Je Arsyeja</option>
-        <option>NAKI — Edhe Kur S&#x27;Flasim, Të Du</option>
-        <option>NAKI — A T’VI TË PËRQAFOJ</option>
-        <option>NAKI — Veç Ti E Ke Vendin Në Zemrën Time</option>
-        <option>NAKI — Edhe Kur Zihemi, Prapë Të Dua</option>
-        <option>NAKI — Oj Pejane, Ti Je Bomba!</option>
-        <option>NAKI — Ti Mbete Dje, Unë Jetoj Për Nesër</option>
-        <option>NAKI — S&#x27;Më Ndal Kush</option>
-        <option>NAKI — Oj Ish Dashni, S&#x27;Jam Ma Për Ty</option>
-        <option>NAKI — Mos Ma Luaj Zemrën</option>
-        <option>NAKI — Ti Je Faji Ma I Bukur</option>
-        <option>NAKI — Historia e Vajzës Që U Vodh Në Tiranë | Versioni NAKI 2026</option>
-        <option>NAKI — Oj Gocë Shqiptare, Çka Më Bone</option>
-        <option>NAKI — Xhelozia Të Plak Para Kohe</option>
-        <option>NAKI — Oj Pejane, Çka Më Bone</option>
-        <option>NAKI — Ma Mësove Lumturinë, Pastaj Ike</option>
-        <option>NAKI — A Të Ra Ndonjëherë Malli Për Mu</option>
-        <option>NAKI — Me Ty U Bë Jeta Dritë</option>
-        <option>NAKI — Dy Vite Në Zemrën Time</option>
-        <option>NAKI — S’Je Tipi Jem</option>
-        <option>NAKI — Zemra S’Më Lë Me U Nda</option>
-        <option>NAKI — Mos Ma Shkel Patiken</option>
-        <option>NAKI — Mos Ma Bo Syn</option>
-        <option>NAKI — Kujt T’i Them Natën E Mirë</option>
-        <option>NAKI — Të Lashë Zemrën Te Ti</option>
-        <option>NAKI — Veç Ti Ma Ndez Zemrën</option>
-        <option>NAKI — Mos Të Marrsha Ty</option>
-        <option>NAKI — Zëri Yt Më Mbeti Në Mendje</option>
-        <option>NAKI — O Syn, O Syn</option>
-        <option>NAKI — Nata Ju Bo Ditë</option>
-        <option>NAKI — Vetëm Ne Sonte / Nur Wir Zwei Heute Nacht / Just Us Tonight</option>
-        <option>NAKI — Nuse Për Tjetër, Zemra Jem</option>
-        <option>NAKI — Sonte Dalim Krejt</option>
-        <option>NAKI — Kur Dalin Shoqet</option>
-        <option>NAKI — Sonte Veç Për Inat</option>
-        <option>NAKI — Shoku Jem</option>
-        <option>NAKI — Luaj Zemër</option>
-        <option>NAKI — Xhamadani Kuq e Zi</option>
-        <option>NAKI — Ta Dhurova Zemrën</option>
-        <option>NAKI — Tri Lule Për Ty</option>
-        <option>NAKI — Ndarja Na La Pishman</option>
-        <option>NAKI — Xhelozia Jote Na Ka Nda</option>
-        <option>NAKI — Online Për Krejt, Veç Për Mu S’Je Ma</option>
-        <option>NAKI — Mos M’Shiko Ashtu</option>
-        <option>NAKI — Sytë E Tu Kanë Faj</option>
-        <option>NAKI — Sonte Zemra S’Ka Frena</option>
-        <option>NAKI — Sonte Krejt Po Digjet</option>
-        <option>NAKI — Ti Me Shokë, Unë Me Shoqe | Tallava Remix 2026</option>
-        <option>NAKI — Heute Geh Ich Auch Mal Raus | 2026</option>
-        <option>NAKI — Sonte Rolet Kanë Ndryshu</option>
-        <option>NAKI — Prapë Po Na Merr Gurbeti</option>
-        <option>NAKI — Vajza Nën Dritat e Natës</option>
-        <option>NAKI — Hiqe Kravatën | Hip-Hop Dancehall Hit 2026</option>
-        <option>NAKI — Zemër Zemër, Sonte S’Fle | Tallava Romantike 2026</option>
-        <option>NAKI — Edhe Nëse M’Hup Kujtesa 💔 | Baladë e Dhimbshme 2026</option>
-        <option>NAKI — S’Na Lejohet Dashnia</option>
-        <option>NAKI — Dashnia Del Përmbi Krejt</option>
-        <option>NAKI — Te Vendi Ynë Të Kam Pritë</option>
-        <option>NAKI — Da-Da-Dashnia Na Ka Çmend</option>
-        <option>NAKI — Digje Zemrën, Digje Natën | Tallava Hit 2026</option>
-        <option>NAKI — Eja Po Të Pres Sonte | Baladë e Dhimbshme 2026</option>
-        <option>NAKI — Xhane Xhane | Tallava Remix 2026</option>
-        <option>NAKI — Mos Ma Prek Kujtimin</option>
-        <option>NAKI — Kur T’Pashë Me Dashni T’Re</option>
-        <option>NAKI — Në Zemër Gjithmonë Të Mbaj</option>
-        <option>NAKI — Kur Kcen Shota | Valle shqiptare 2026</option>
-        <option>NAKI — Kur Ti M’Lëshove Sytë | Tallava Remix 2026</option>
-        <option>NAKI — Mos Qaj Zemra Ime</option>
-        <option>NAKI — Dy Zemra T’Thyme</option>
-        <option>NAKI — Pa Nënën, Askënd S’e Ke (Official Video 2026)</option>
-        <option>NAKI — Veç Nji Herë Kthehu</option>
-        <option>NAKI — Sonte Nuk Po Këndoj</option>
-        <option>NAKI — Mos m’prekni sonte</option>
-        <option>NAKI — Mos Ma Prek Plagën</option>
-        <option>NAKI – M’Varros Me Zemrën Tande (Official Audio 2026) 💔</option>
-        <option>NAKI – Vdiqa Tu T&#x27;Dasht 💔</option>
-        <option>NAKI – Në Varrin Tem Eja 💔</option>
-        <option>NAKI – Mos Më Harro Kur Të Iki 💔</option>
-        <option>NAKI – Prapë Te Ti ❤️</option>
-        <option>naki - Kur U Fike Ti</option>
-        <option>NAKI – Sytë e Tu</option>
-        <option>NAKI – Pse Më Le</option>
-        <option>NAKI – Haram</option>
-        <option>NAKI – Nuk Du Lule, Nuk Du Pasuri (New Musical Version)</option>
-        <option>naki - Nuk Du Lule, Nuk Du Pasuri</option>
-        <option>naki – M’La N’Errësinë Teme</option>
+        <option data-video-id="lkNQxHUrVjw">NAKI – SHPRESA Në çdo jetë të zgjedh ty</option>
+        <option data-video-id="cRYR5UEz4Ug">Naki - O Shpirt i Jem</option>
+        <option data-video-id="X0n0Spl61XA">NAKI - MOS MË KËRKO MË (Baladë Dashurie Duet) 💔 Official Audio</option>
+        <option data-video-id="Jm_4BtIKL5o">NAKI – SHPRESA  | Ti je gjithë jeta ime</option>
+        <option data-video-id="UU_bBg9wyzc">NAKI – SONTE NATA ËSHTË E JONA</option>
+        <option data-video-id="3imm7yuf5fw">NAKI – O Zemra Jem, A Ke Ma Fuqi</option>
+        <option data-video-id="hu1EkcAotuk">NAKI – NJË ZEMËR, NJË FLAMUR</option>
+        <option data-video-id="HPNbcaUBjos">NAKI – MOS M’PYET SA TË DUA</option>
+        <option data-video-id="plbUyOjbhqg">NAKI – KUR JE TI AFËR MEJE</option>
+        <option data-video-id="xaoaqQw3vkk">NAKI – Edhe Një Jetë Me Ty ❤️ (Pjesa 3)</option>
+        <option data-video-id="EqARmuDCGUc">NAKI – Zemra Digjet Veç Për Ty</option>
+        <option data-video-id="CEP7am6g2pM">NAKI — U Largova, Po S&#x27;Të Harrova</option>
+        <option data-video-id="tcO1mRMTazM">NAKI — Zemra S’Po Më Lëshon</option>
+        <option data-video-id="0ZettNt6Bug">NAKI — Ti Je Arsyeja</option>
+        <option data-video-id="msn_Wpo2gko">NAKI — Edhe Kur S&#x27;Flasim, Të Du</option>
+        <option data-video-id="NnyWroCSwRE">NAKI — A T’VI TË PËRQAFOJ</option>
+        <option data-video-id="ODk66mWMzg4">NAKI — Veç Ti E Ke Vendin Në Zemrën Time</option>
+        <option data-video-id="ITY7ODzIoEA">NAKI — Edhe Kur Zihemi, Prapë Të Dua</option>
+        <option data-video-id="lfD7poofDq8">NAKI — Oj Pejane, Ti Je Bomba!</option>
+        <option data-video-id="JgmF88Yle2I">NAKI — Ti Mbete Dje, Unë Jetoj Për Nesër</option>
+        <option data-video-id="I5aLKoBGm6c">NAKI — S&#x27;Më Ndal Kush</option>
+        <option data-video-id="Bcm8u4llAa8">NAKI — Oj Ish Dashni, S&#x27;Jam Ma Për Ty</option>
+        <option data-video-id="7otlzCH7lRk">NAKI — Mos Ma Luaj Zemrën</option>
+        <option data-video-id="cJvjAQPSnQ4">NAKI — Ti Je Faji Ma I Bukur</option>
+        <option data-video-id="WVxutQ5zF5A">NAKI — Historia e Vajzës Që U Vodh Në Tiranë | Versioni NAKI 2026</option>
+        <option data-video-id="z-LC8n0GLZk">NAKI — Oj Gocë Shqiptare, Çka Më Bone</option>
+        <option data-video-id="S1SdFMXGfc4">NAKI — Xhelozia Të Plak Para Kohe</option>
+        <option data-video-id="9ammPYUMlaE">NAKI — Oj Pejane, Çka Më Bone</option>
+        <option data-video-id="CFDIVrEgpOc">NAKI — Ma Mësove Lumturinë, Pastaj Ike</option>
+        <option data-video-id="tvOxVG4l9CE">NAKI — A Të Ra Ndonjëherë Malli Për Mu</option>
+        <option data-video-id="LkNjSY65nAs">NAKI — Me Ty U Bë Jeta Dritë</option>
+        <option data-video-id="H3DEg2opZUg">NAKI — Dy Vite Në Zemrën Time</option>
+        <option data-video-id="xsNU_rSXSgc">NAKI — S’Je Tipi Jem</option>
+        <option data-video-id="2xF0XM47TIU">NAKI — Zemra S’Më Lë Me U Nda</option>
+        <option data-video-id="6rFOFoXhVNY">NAKI — Mos Ma Shkel Patiken</option>
+        <option data-video-id="RHWdEwWOoZ4">NAKI — Mos Ma Bo Syn</option>
+        <option data-video-id="J79w4jtH1yY">NAKI — Kujt T’i Them Natën E Mirë</option>
+        <option data-video-id="VFQ0JISMxj4">NAKI — Të Lashë Zemrën Te Ti</option>
+        <option data-video-id="60ovWphD7wU">NAKI — Veç Ti Ma Ndez Zemrën</option>
+        <option data-video-id="cvjSHmVSnw8">NAKI — Mos Të Marrsha Ty</option>
+        <option data-video-id="3LkbWWNunNs">NAKI — Zëri Yt Më Mbeti Në Mendje</option>
+        <option data-video-id="R1x_sQ-_ddw">NAKI — O Syn, O Syn</option>
+        <option data-video-id="_LlGFIS6sp0">NAKI — Nata Ju Bo Ditë</option>
+        <option data-video-id="88zaltqOpSQ">NAKI — Vetëm Ne Sonte / Nur Wir Zwei Heute Nacht / Just Us Tonight</option>
+        <option data-video-id="OIcfN28jTSA">NAKI — Nuse Për Tjetër, Zemra Jem</option>
+        <option data-video-id="cf_wyxoVI1M">NAKI — Sonte Dalim Krejt</option>
+        <option data-video-id="ml0gAS4XxR8">NAKI — Kur Dalin Shoqet</option>
+        <option data-video-id="s8g3SmModcA">NAKI — Sonte Veç Për Inat</option>
+        <option data-video-id="Mk4qGrQjoyU">NAKI — Shoku Jem</option>
+        <option data-video-id="_rdqb8hX-jc">NAKI — Luaj Zemër</option>
+        <option data-video-id="T1cCtiCkzDw">NAKI — Xhamadani Kuq e Zi</option>
+        <option data-video-id="OUTJC4UVjK8">NAKI — Ta Dhurova Zemrën</option>
+        <option data-video-id="M4JjESDSMkg">NAKI — Tri Lule Për Ty</option>
+        <option data-video-id="Un1o_4E5SZA">NAKI — Ndarja Na La Pishman</option>
+        <option data-video-id="4FSHChl1Ptc">NAKI — Xhelozia Jote Na Ka Nda</option>
+        <option data-video-id="PlK3slLT8XM">NAKI — Online Për Krejt, Veç Për Mu S’Je Ma</option>
+        <option data-video-id="eK7brSpPojI">NAKI — Mos M’Shiko Ashtu</option>
+        <option data-video-id="s7ezv5Pe-98">NAKI — Sytë E Tu Kanë Faj</option>
+        <option data-video-id="WpffTK6zGqE">NAKI — Sonte Zemra S’Ka Frena</option>
+        <option data-video-id="dpOf0O-F2GY">NAKI — Sonte Krejt Po Digjet</option>
+        <option data-video-id="Gve5sb1tpao">NAKI — Ti Me Shokë, Unë Me Shoqe | Tallava Remix 2026</option>
+        <option data-video-id="BlhZaII0wdw">NAKI — Heute Geh Ich Auch Mal Raus | 2026</option>
+        <option data-video-id="D_6PYiv6PXw">NAKI — Sonte Rolet Kanë Ndryshu</option>
+        <option data-video-id="pkbHCcYSRAs">NAKI — Prapë Po Na Merr Gurbeti</option>
+        <option data-video-id="cPH_Vkxrc0M">NAKI — Vajza Nën Dritat e Natës</option>
+        <option data-video-id="TQRb2IeeL1Y">NAKI — Hiqe Kravatën | Hip-Hop Dancehall Hit 2026</option>
+        <option data-video-id="Qbh-z51Oo9o">NAKI — Zemër Zemër, Sonte S’Fle | Tallava Romantike 2026</option>
+        <option data-video-id="-Z9WOSW4Uzs">NAKI — Edhe Nëse M’Hup Kujtesa 💔 | Baladë e Dhimbshme 2026</option>
+        <option data-video-id="z5i7Avz0c4k">NAKI — S’Na Lejohet Dashnia</option>
+        <option data-video-id="c8zly1blC3Y">NAKI — Dashnia Del Përmbi Krejt</option>
+        <option data-video-id="w6Psozg7E0k">NAKI — Te Vendi Ynë Të Kam Pritë</option>
+        <option data-video-id="kvtoCT79vSc">NAKI — Da-Da-Dashnia Na Ka Çmend</option>
+        <option data-video-id="f4S5l7_EXec">NAKI — Digje Zemrën, Digje Natën | Tallava Hit 2026</option>
+        <option data-video-id="lhk7OiBf-mM">NAKI — Eja Po Të Pres Sonte | Baladë e Dhimbshme 2026</option>
+        <option data-video-id="GIEn9XiMoYk">NAKI — Xhane Xhane | Tallava Remix 2026</option>
+        <option data-video-id="S2nz3CRxrYQ">NAKI — Mos Ma Prek Kujtimin</option>
+        <option data-video-id="YZ3gXh7w0bw">NAKI — Kur T’Pashë Me Dashni T’Re</option>
+        <option data-video-id="0i6HA49dq5Q">NAKI — Në Zemër Gjithmonë Të Mbaj</option>
+        <option data-video-id="yjYBvdBVECc">NAKI — Kur Kcen Shota | Valle shqiptare 2026</option>
+        <option data-video-id="j2BeYxxqIh8">NAKI — Kur Ti M’Lëshove Sytë | Tallava Remix 2026</option>
+        <option data-video-id="wjv69cjzkIA">NAKI — Mos Qaj Zemra Ime</option>
+        <option data-video-id="CWeb8ugXa1s">NAKI — Dy Zemra T’Thyme</option>
+        <option data-video-id="K1khu2oYBLo">NAKI — Pa Nënën, Askënd S’e Ke (Official Video 2026)</option>
+        <option data-video-id="VDM0pc6_SvE">NAKI — Veç Nji Herë Kthehu</option>
+        <option data-video-id="2kwjxr06BR4">NAKI — Sonte Nuk Po Këndoj</option>
+        <option data-video-id="asmyByTpFLo">NAKI — Mos m’prekni sonte</option>
+        <option data-video-id="a2lCyiYUGYA">NAKI — Mos Ma Prek Plagën</option>
+        <option data-video-id="7ZO_-qNLAiM">NAKI – M’Varros Me Zemrën Tande (Official Audio 2026) 💔</option>
+        <option data-video-id="o53EJbWmiFw">NAKI – Vdiqa Tu T&#x27;Dasht 💔</option>
+        <option data-video-id="1JQB0eOZSd4">NAKI – Në Varrin Tem Eja 💔</option>
+        <option data-video-id="SNQBryY4Ch0">NAKI – Mos Më Harro Kur Të Iki 💔</option>
+        <option data-video-id="ZdlHxaFwBj4">NAKI – Prapë Te Ti ❤️</option>
+        <option data-video-id="QNxEwriM4kc">naki - Kur U Fike Ti</option>
+        <option data-video-id="6_UqTntzaXI">NAKI – Sytë e Tu</option>
+        <option data-video-id="YDDrC7m5iWM">NAKI – Pse Më Le</option>
+        <option data-video-id="gJ4-JtBTUh4">NAKI – Haram</option>
+        <option data-video-id="enXhRIUeeCI">NAKI – Nuk Du Lule, Nuk Du Pasuri (New Musical Version)</option>
+        <option data-video-id="7Xm13FbtHSk">naki - Nuk Du Lule, Nuk Du Pasuri</option>
+        <option data-video-id="bh3fJJNcqSE">naki – M’La N’Errësinë Teme</option>
     </select>
     <button id="previous-track" type="button" aria-label="Kënga e mëparshme" hidden>‹</button>
     <button id="next-track" type="button" aria-label="Kënga tjetër" hidden>›</button>
+    <button id="play-song" type="button" hidden>▶ Kënga</button>
     <input id="frame-search" type="search" aria-label="Kërko në panel" placeholder="Kërko emoji…">
     <output id="radio-error" hidden>Radioja nuk u lidh. Provo përsëri.</output>
 </div>
@@ -615,6 +618,9 @@ body{
 
         <section id="songs-panel" hidden>
             <h2>♫ Këngët e NAKI-t</h2>
+            <iframe id="song-video" hidden title="Player i këngëve të NAKI-t"
+                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
             <ol class="track-list" id="track-list"></ol>
         </section>
         <section id="smilies-panel">
@@ -687,6 +693,8 @@ const smiliesButton = document.querySelector('#smilies-view');
 const songsPanel = document.querySelector('#songs-panel');
 const smiliesPanel = document.querySelector('#smilies-panel');
 const trackList = document.querySelector('#track-list');
+const playSong = document.querySelector('#play-song');
+const songVideo = document.querySelector('#song-video');
 const search = document.querySelector('#frame-search');
 const previous = document.querySelector('#previous-track');
 const next = document.querySelector('#next-track');
@@ -710,6 +718,7 @@ function showSongs(show) {
     songsButton.setAttribute('aria-pressed', String(show));
     smiliesButton.setAttribute('aria-pressed', String(!show));
     songSelect.hidden = !show;
+    playSong.hidden = !show;
     previous.hidden = !show;
     next.hidden = !show;
     songsPanel.hidden = !show;
@@ -742,6 +751,8 @@ radioButton.addEventListener('click', async () => {
         radio.pause();
         return;
     }
+    songVideo.removeAttribute('src');
+    songVideo.hidden = true;
     try {
         await radio.play();
     } catch (error) {
@@ -758,7 +769,16 @@ function stepTrack(direction) {
 previous.addEventListener('click', () => stepTrack(-1));
 next.addEventListener('click', () => stepTrack(1));
 search.addEventListener('input', filterPanels);
-songSelect.addEventListener('change', updateSelectedSong);
+function playSelectedSong() {
+    updateSelectedSong();
+    const id = songSelect.selectedOptions[0].dataset.videoId;
+    radio.pause();
+    songVideo.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&playsinline=1';
+    songVideo.hidden = false;
+}
+
+playSong.addEventListener('click', playSelectedSong);
+songSelect.addEventListener('change', playSelectedSong);
 updateSelectedSong();
 </script>
 </body>
