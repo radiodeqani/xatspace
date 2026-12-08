@@ -1,794 +1,154 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="sq">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>EjaChat - RadioDeçani</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Këngët e NAKI-t</title>
 <style>
-*{
-    box-sizing:border-box;
-    margin:0;
-    padding:0;
-}
-
-html,body{
-    width:100%;
-    min-height:100%;
-    font-family:Arial,Helvetica,sans-serif;
-}
-
-body{
-    background:
-        linear-gradient(rgba(7,12,55,.70),rgba(3,7,35,.85)),
-        url("https://xatimg.com/image/DWggXcbmfvcX.png")
-        center center / cover no-repeat fixed;
-
-    color:white;
-    overflow-x:hidden;
-}
-
-/* KORNIZA KRYESORE */
-.frame{
-    width:1320px;
-    height:706px;
-    position:relative;
-    margin:15px auto;
-}
-
-/* MENU SIPËR */
-.topbar{
-    position:absolute;
-    top:0;
-    left:0;
-
-    width:1320px;
-    height:52px;
-
-    background:rgba(7,18,72,.95);
-    border:1px solid rgba(255,255,255,.15);
-    border-radius:9px;
-
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-
-    padding:0 16px;
-
-    box-shadow:0 5px 20px rgba(0,0,0,.40);
-}
-
-/* EMRI */
-.brand{
-    font-weight:bold;
-    font-size:19px;
-    color:#ffd700;
-    white-space:nowrap;
-}
-
-.brand span{
-    color:white;
-}
-
-/* BUTONAT */
-.menu{
-    display:flex;
-    gap:7px;
-}
-
-.menu button{
-    background:#18378a;
-    color:#fff;
-
-    border:1px solid #3655a4;
-    border-radius:7px;
-
-    padding:9px 18px;
-
-    cursor:pointer;
-    font-weight:bold;
-
-    transition:.2s;
-}
-
-.menu button:hover{
-    background:#2474e8;
-}
-
-/* SEARCH */
-.search{
-    width:220px;
-    height:34px;
-
-    padding:0 12px;
-
-    border-radius:7px;
-    border:1px solid #3450a0;
-
-    background:#08163f;
-    color:white;
-
-    outline:none;
-}
-
-.search::placeholder{
-    color:#9ca9cc;
-}
-
-
-/* PANELI MAJTAS */
-.left-panel{
-    position:absolute;
-
-    top:123px;
-    left:0;
-
-    width:275px;
-    height:450px;
-
-    padding:20px;
-
-    background:rgba(10,22,55,.94);
-
-    border:1px solid rgba(255,255,255,.13);
-    border-radius:12px;
-
-    box-shadow:0 8px 25px rgba(0,0,0,.4);
-}
-
-.left-panel h2{
-    color:#ffd700;
-    font-size:20px;
-    margin-bottom:15px;
-}
-
-.welcome{
-    font-size:14px;
-    line-height:1.6;
-    color:#e4e8f4;
-}
-
-.live{
-    display:inline-block;
-
-    margin-top:15px;
-    padding:6px 13px;
-
-    background:#d71920;
-    border-radius:20px;
-
-    font-size:12px;
-    font-weight:bold;
-}
-
-.song{
-    margin-top:20px;
-
-    padding:15px;
-
-    background:#122a62;
-    border-radius:9px;
-
-    border-left:3px solid #ffd700;
-}
-
-.song small{
-    color:#9fb0de;
-}
-
-.song-title{
-
-    margin-top:6px;
-    font-weight:bold;
-    font-size:15px;
-    line-height:1.45;
-}
-
-.radio-player{
-    display:block;
-    width:100%;
-    margin-top:14px;
-}
-
-.radio-button{
-    display:block;
-
-    margin-top:18px;
-    padding:10px;
-
-    text-align:center;
-
-    background:#e4a900;
-    color:#071237;
-
-    border-radius:7px;
-
-    font-weight:bold;
-    text-decoration:none;
-}
-
-
-/* MESI - E LËMË TË LIRË PËR CHATIN */
-.chat-area{
-    position:absolute;
-
-    top:67px;
-    left:290px;
-
-    width:740px;
-    height:450px;
-
-    border:1px dashed rgba(255,255,255,.05);
-    border-radius:10px;
-
-    pointer-events:none;
-}
-
-
-/* PANELI DJATHTAS */
-.right-panel{
-    position:absolute;
-
-    top:123px;
-    right:0;
-
-    width:275px;
-    height:450px;
-
-    padding:18px;
-
-    background:rgba(10,22,55,.94);
-
-    border:1px solid rgba(255,255,255,.13);
-    border-radius:12px;
-
-    box-shadow:0 8px 25px rgba(0,0,0,.4);
-}
-
-.right-panel h2{
-    color:#ffd700;
-    margin-bottom:18px;
-    font-size:20px;
-}
-
-.smiles{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:12px;
-}
-
-.smile{
-    height:92px;
-
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-
-    background:#142b58;
-
-    border:1px solid #2e4674;
-    border-radius:9px;
-
-    cursor:pointer;
-
-    transition:.2s;
-}
-
-.smile:hover{
-    background:#1e4385;
-    transform:translateY(-2px);
-}
-
-.emoji{
-    font-size:32px;
-}
-
-.smile span{
-    margin-top:7px;
-    font-size:12px;
-    color:#e5e9f5;
-}
-
-
-/* FOOTER */
-.footer{
-    position:absolute;
-
-    left:290px;
-    top:680px;
-
-    width:740px;
-    height:26px;
-
-    display:flex;
-    justify-content:center;
-    align-items:center;
-
-    background:rgba(8,18,61,.92);
-
-    border-radius:8px;
-
-    font-size:13px;
-    color:#cdd5ee;
-}
-
-.footer b{
-    color:#ffd700;
-}
-
-
-/* MOBILE */
-@media(max-width:900px){
-
-    .frame{
-        width:100%;
-        margin:0;
-    }
-
-    .topbar{
-        width:100%;
-        border-radius:0;
-    }
-
-    .brand{
-        font-size:15px;
-    }
-
-    .menu button{
-        padding:7px 9px;
-        font-size:11px;
-    }
-
-    .search{
-        display:none;
-    }
-
-    .left-panel,
-    .right-panel{
-        display:none;
-    }
-
-    .chat-area{
-        left:0;
-        width:100%;
-    }
-
-    .footer{
-        left:5%;
-        width:90%;
-    }
-}
-
- .quick-controls {
-    position:fixed;
-    top:74px;
-    left:50%;
-    transform:translateX(-50%);
-    z-index:10;
-    display:flex;
-    align-items:center;
-    gap:8px;
-    padding:0 12px;
-    width:1320px;
-    max-width:calc(100% - 16px);
-}
-.quick-controls button,
-.quick-controls select {
-    box-sizing:border-box;
-    height:23px;
-    border:1px solid #d6a53a;
-    border-radius:5px;
-    background:#10254d;
-    color:#fff;
-    padding:0 6px;
-    font:600 14px Arial,sans-serif;
-    cursor:pointer;
-}
-.quick-controls button {white-space:nowrap}
-.frame-title {
-    position:fixed;
-    top:67px;
-    left:50%;
-    transform:translateX(-50%);
-    z-index:12;
-    margin:0;
-    padding:0 12px;
-    border-radius:5px;
-    background:#10254d;
-    color:#ffdf80;
-    font:700 15px/21px Arial,sans-serif;
-    white-space:nowrap;
-    pointer-events:none;
-}
-.quick-controls button[aria-pressed="true"] {background:#e4a900;color:#071237}
-.quick-controls [hidden], .right-panel [hidden] {display:none!important}
-.track-list {margin:14px 0 0;padding-left:22px;line-height:1.55}
-.track-list li {margin:7px 0}
-.track-list li[aria-current="true"] {color:#ffd76b;font-weight:bold}
-@media (max-width:560px) {
-    .quick-controls {gap:4px}
-    .quick-controls button,.quick-controls select {font-size:11px;padding:0 3px}
-    .quick-controls select {width:105px}
-}
-.quick-controls select {width:205px;min-width:0}
-@media (min-width:901px) {
-    .quick-controls select {max-width:185px}
-}
-.track-list {max-height:350px;overflow:auto}
-.quick-controls input {
-    margin-left:auto;
-    width:220px;
-    min-width:60px;
-    height:23px;
-    border:1px solid #d6a53a;
-    border-radius:5px;
-    background:#10254d;
-    color:white;
-    padding:0 8px;
-}
-.quick-controls input::placeholder {color:#ced9f3}
-@media (max-width:680px) {
-    .quick-controls {gap:3px;padding:0 4px}
-    .quick-controls select {width:95px}
-    .quick-controls input {width:85px}
-}
-.quick-controls output {
-    position:absolute;
-    top:100%;
-    left:0;
-    right:0;
-    background:#10254d;
-    color:#fff;
-    text-align:center;
-}
+body{margin:0;background:#0a1637;color:#fff4d6;font:16px/1.5 system-ui,sans-serif}
+main{max-width:950px;margin:auto;padding:16px}
+h1{font-size:24px;margin:0 0 12px}
+input,button{box-sizing:border-box;font:inherit;border:1px solid #977237;border-radius:8px;padding:8px 12px;background:#142b58;color:inherit}
+input{width:100%}button{width:100%;text-align:left;cursor:pointer}
+button[aria-pressed=true]{background:#e4a900;color:#071237}
+a{color:#ffdf80}
+section{margin-top:12px}
+iframe{display:block;width:100%;max-width:640px;aspect-ratio:16/9;border:0}
+ul{list-style:none;padding:0;display:grid;gap:6px;max-height:300px;overflow:auto}
 </style>
-</head>
-
-<body>
-
-<h1 class="frame-title">EjaChat · RadioDeçani</h1>
-
-<div class="quick-controls" aria-label="Radio dhe këngët">
-    <button id="radio-toggle" type="button" aria-pressed="false">▶ RadioDeçani</button>
-    <button id="songs-view" type="button" aria-controls="songs-panel" aria-pressed="false">♫ Këngët</button>
-    <button id="smilies-view" type="button" aria-controls="smilies-panel" aria-pressed="true">😊 Smilies</button>
-    <select id="song-select" hidden aria-label="Zgjidh këngën e NAKI-t">
-        <option data-video-id="lkNQxHUrVjw">NAKI – SHPRESA Në çdo jetë të zgjedh ty</option>
-        <option data-video-id="cRYR5UEz4Ug">Naki - O Shpirt i Jem</option>
-        <option data-video-id="X0n0Spl61XA">NAKI - MOS MË KËRKO MË (Baladë Dashurie Duet) 💔 Official Audio</option>
-        <option data-video-id="Jm_4BtIKL5o">NAKI – SHPRESA  | Ti je gjithë jeta ime</option>
-        <option data-video-id="UU_bBg9wyzc">NAKI – SONTE NATA ËSHTË E JONA</option>
-        <option data-video-id="3imm7yuf5fw">NAKI – O Zemra Jem, A Ke Ma Fuqi</option>
-        <option data-video-id="hu1EkcAotuk">NAKI – NJË ZEMËR, NJË FLAMUR</option>
-        <option data-video-id="HPNbcaUBjos">NAKI – MOS M’PYET SA TË DUA</option>
-        <option data-video-id="plbUyOjbhqg">NAKI – KUR JE TI AFËR MEJE</option>
-        <option data-video-id="xaoaqQw3vkk">NAKI – Edhe Një Jetë Me Ty ❤️ (Pjesa 3)</option>
-        <option data-video-id="EqARmuDCGUc">NAKI – Zemra Digjet Veç Për Ty</option>
-        <option data-video-id="CEP7am6g2pM">NAKI — U Largova, Po S&#x27;Të Harrova</option>
-        <option data-video-id="tcO1mRMTazM">NAKI — Zemra S’Po Më Lëshon</option>
-        <option data-video-id="0ZettNt6Bug">NAKI — Ti Je Arsyeja</option>
-        <option data-video-id="msn_Wpo2gko">NAKI — Edhe Kur S&#x27;Flasim, Të Du</option>
-        <option data-video-id="NnyWroCSwRE">NAKI — A T’VI TË PËRQAFOJ</option>
-        <option data-video-id="ODk66mWMzg4">NAKI — Veç Ti E Ke Vendin Në Zemrën Time</option>
-        <option data-video-id="ITY7ODzIoEA">NAKI — Edhe Kur Zihemi, Prapë Të Dua</option>
-        <option data-video-id="lfD7poofDq8">NAKI — Oj Pejane, Ti Je Bomba!</option>
-        <option data-video-id="JgmF88Yle2I">NAKI — Ti Mbete Dje, Unë Jetoj Për Nesër</option>
-        <option data-video-id="I5aLKoBGm6c">NAKI — S&#x27;Më Ndal Kush</option>
-        <option data-video-id="Bcm8u4llAa8">NAKI — Oj Ish Dashni, S&#x27;Jam Ma Për Ty</option>
-        <option data-video-id="7otlzCH7lRk">NAKI — Mos Ma Luaj Zemrën</option>
-        <option data-video-id="cJvjAQPSnQ4">NAKI — Ti Je Faji Ma I Bukur</option>
-        <option data-video-id="WVxutQ5zF5A">NAKI — Historia e Vajzës Që U Vodh Në Tiranë | Versioni NAKI 2026</option>
-        <option data-video-id="z-LC8n0GLZk">NAKI — Oj Gocë Shqiptare, Çka Më Bone</option>
-        <option data-video-id="S1SdFMXGfc4">NAKI — Xhelozia Të Plak Para Kohe</option>
-        <option data-video-id="9ammPYUMlaE">NAKI — Oj Pejane, Çka Më Bone</option>
-        <option data-video-id="CFDIVrEgpOc">NAKI — Ma Mësove Lumturinë, Pastaj Ike</option>
-        <option data-video-id="tvOxVG4l9CE">NAKI — A Të Ra Ndonjëherë Malli Për Mu</option>
-        <option data-video-id="LkNjSY65nAs">NAKI — Me Ty U Bë Jeta Dritë</option>
-        <option data-video-id="H3DEg2opZUg">NAKI — Dy Vite Në Zemrën Time</option>
-        <option data-video-id="xsNU_rSXSgc">NAKI — S’Je Tipi Jem</option>
-        <option data-video-id="2xF0XM47TIU">NAKI — Zemra S’Më Lë Me U Nda</option>
-        <option data-video-id="6rFOFoXhVNY">NAKI — Mos Ma Shkel Patiken</option>
-        <option data-video-id="RHWdEwWOoZ4">NAKI — Mos Ma Bo Syn</option>
-        <option data-video-id="J79w4jtH1yY">NAKI — Kujt T’i Them Natën E Mirë</option>
-        <option data-video-id="VFQ0JISMxj4">NAKI — Të Lashë Zemrën Te Ti</option>
-        <option data-video-id="60ovWphD7wU">NAKI — Veç Ti Ma Ndez Zemrën</option>
-        <option data-video-id="cvjSHmVSnw8">NAKI — Mos Të Marrsha Ty</option>
-        <option data-video-id="3LkbWWNunNs">NAKI — Zëri Yt Më Mbeti Në Mendje</option>
-        <option data-video-id="R1x_sQ-_ddw">NAKI — O Syn, O Syn</option>
-        <option data-video-id="_LlGFIS6sp0">NAKI — Nata Ju Bo Ditë</option>
-        <option data-video-id="88zaltqOpSQ">NAKI — Vetëm Ne Sonte / Nur Wir Zwei Heute Nacht / Just Us Tonight</option>
-        <option data-video-id="OIcfN28jTSA">NAKI — Nuse Për Tjetër, Zemra Jem</option>
-        <option data-video-id="cf_wyxoVI1M">NAKI — Sonte Dalim Krejt</option>
-        <option data-video-id="ml0gAS4XxR8">NAKI — Kur Dalin Shoqet</option>
-        <option data-video-id="s8g3SmModcA">NAKI — Sonte Veç Për Inat</option>
-        <option data-video-id="Mk4qGrQjoyU">NAKI — Shoku Jem</option>
-        <option data-video-id="_rdqb8hX-jc">NAKI — Luaj Zemër</option>
-        <option data-video-id="T1cCtiCkzDw">NAKI — Xhamadani Kuq e Zi</option>
-        <option data-video-id="OUTJC4UVjK8">NAKI — Ta Dhurova Zemrën</option>
-        <option data-video-id="M4JjESDSMkg">NAKI — Tri Lule Për Ty</option>
-        <option data-video-id="Un1o_4E5SZA">NAKI — Ndarja Na La Pishman</option>
-        <option data-video-id="4FSHChl1Ptc">NAKI — Xhelozia Jote Na Ka Nda</option>
-        <option data-video-id="PlK3slLT8XM">NAKI — Online Për Krejt, Veç Për Mu S’Je Ma</option>
-        <option data-video-id="eK7brSpPojI">NAKI — Mos M’Shiko Ashtu</option>
-        <option data-video-id="s7ezv5Pe-98">NAKI — Sytë E Tu Kanë Faj</option>
-        <option data-video-id="WpffTK6zGqE">NAKI — Sonte Zemra S’Ka Frena</option>
-        <option data-video-id="dpOf0O-F2GY">NAKI — Sonte Krejt Po Digjet</option>
-        <option data-video-id="Gve5sb1tpao">NAKI — Ti Me Shokë, Unë Me Shoqe | Tallava Remix 2026</option>
-        <option data-video-id="BlhZaII0wdw">NAKI — Heute Geh Ich Auch Mal Raus | 2026</option>
-        <option data-video-id="D_6PYiv6PXw">NAKI — Sonte Rolet Kanë Ndryshu</option>
-        <option data-video-id="pkbHCcYSRAs">NAKI — Prapë Po Na Merr Gurbeti</option>
-        <option data-video-id="cPH_Vkxrc0M">NAKI — Vajza Nën Dritat e Natës</option>
-        <option data-video-id="TQRb2IeeL1Y">NAKI — Hiqe Kravatën | Hip-Hop Dancehall Hit 2026</option>
-        <option data-video-id="Qbh-z51Oo9o">NAKI — Zemër Zemër, Sonte S’Fle | Tallava Romantike 2026</option>
-        <option data-video-id="-Z9WOSW4Uzs">NAKI — Edhe Nëse M’Hup Kujtesa 💔 | Baladë e Dhimbshme 2026</option>
-        <option data-video-id="z5i7Avz0c4k">NAKI — S’Na Lejohet Dashnia</option>
-        <option data-video-id="c8zly1blC3Y">NAKI — Dashnia Del Përmbi Krejt</option>
-        <option data-video-id="w6Psozg7E0k">NAKI — Te Vendi Ynë Të Kam Pritë</option>
-        <option data-video-id="kvtoCT79vSc">NAKI — Da-Da-Dashnia Na Ka Çmend</option>
-        <option data-video-id="f4S5l7_EXec">NAKI — Digje Zemrën, Digje Natën | Tallava Hit 2026</option>
-        <option data-video-id="lhk7OiBf-mM">NAKI — Eja Po Të Pres Sonte | Baladë e Dhimbshme 2026</option>
-        <option data-video-id="GIEn9XiMoYk">NAKI — Xhane Xhane | Tallava Remix 2026</option>
-        <option data-video-id="S2nz3CRxrYQ">NAKI — Mos Ma Prek Kujtimin</option>
-        <option data-video-id="YZ3gXh7w0bw">NAKI — Kur T’Pashë Me Dashni T’Re</option>
-        <option data-video-id="0i6HA49dq5Q">NAKI — Në Zemër Gjithmonë Të Mbaj</option>
-        <option data-video-id="yjYBvdBVECc">NAKI — Kur Kcen Shota | Valle shqiptare 2026</option>
-        <option data-video-id="j2BeYxxqIh8">NAKI — Kur Ti M’Lëshove Sytë | Tallava Remix 2026</option>
-        <option data-video-id="wjv69cjzkIA">NAKI — Mos Qaj Zemra Ime</option>
-        <option data-video-id="CWeb8ugXa1s">NAKI — Dy Zemra T’Thyme</option>
-        <option data-video-id="K1khu2oYBLo">NAKI — Pa Nënën, Askënd S’e Ke (Official Video 2026)</option>
-        <option data-video-id="VDM0pc6_SvE">NAKI — Veç Nji Herë Kthehu</option>
-        <option data-video-id="2kwjxr06BR4">NAKI — Sonte Nuk Po Këndoj</option>
-        <option data-video-id="asmyByTpFLo">NAKI — Mos m’prekni sonte</option>
-        <option data-video-id="a2lCyiYUGYA">NAKI — Mos Ma Prek Plagën</option>
-        <option data-video-id="7ZO_-qNLAiM">NAKI – M’Varros Me Zemrën Tande (Official Audio 2026) 💔</option>
-        <option data-video-id="o53EJbWmiFw">NAKI – Vdiqa Tu T&#x27;Dasht 💔</option>
-        <option data-video-id="1JQB0eOZSd4">NAKI – Në Varrin Tem Eja 💔</option>
-        <option data-video-id="SNQBryY4Ch0">NAKI – Mos Më Harro Kur Të Iki 💔</option>
-        <option data-video-id="ZdlHxaFwBj4">NAKI – Prapë Te Ti ❤️</option>
-        <option data-video-id="QNxEwriM4kc">naki - Kur U Fike Ti</option>
-        <option data-video-id="6_UqTntzaXI">NAKI – Sytë e Tu</option>
-        <option data-video-id="YDDrC7m5iWM">NAKI – Pse Më Le</option>
-        <option data-video-id="gJ4-JtBTUh4">NAKI – Haram</option>
-        <option data-video-id="enXhRIUeeCI">NAKI – Nuk Du Lule, Nuk Du Pasuri (New Musical Version)</option>
-        <option data-video-id="7Xm13FbtHSk">naki - Nuk Du Lule, Nuk Du Pasuri</option>
-        <option data-video-id="bh3fJJNcqSE">naki – M’La N’Errësinë Teme</option>
-    </select>
-    <button id="previous-track" type="button" aria-label="Kënga e mëparshme" hidden>‹</button>
-    <button id="next-track" type="button" aria-label="Kënga tjetër" hidden>›</button>
-    <button id="play-song" type="button" hidden>YouTube</button>
-    <input id="frame-search" type="search" aria-label="Kërko në panel" placeholder="Kërko emoji…">
-    <output id="radio-error" hidden>Radioja nuk u lidh. Provo përsëri.</output>
-</div>
-<audio id="radio-live" preload="none" src="https://mars.streamerr.co/radiodeqani/stream"></audio>
-
-<div class="frame">
-
-
-
-
-    <!-- MAJTAS -->
-    <div class="left-panel">
-
-        <h2>🎵 RadioDeçani</h2>
-
-        <div class="welcome">
-            Mirë se vini në
-            <b>EjaChat</b>.
-            <br>
-            Muzikë • Shoqëri • Argëtim
-        </div>
-
-        <div class="live">
-            ● LIVE
-        </div>
-
-        <div class="song">
-
-            <small>Këngë e zgjedhur</small>
-
-            <div class="song-title">
-                NAKI
-                <br>
-                <span id="selected-song">Veç Ti Ma Ndez Zemrën</span>
-            </div>
-
-            <small>
-                Official Song 2026
-            </small>
-
-        </div>
-
-        
-
-    </div>
-
-
-    
-<!-- Dhoma xat shfaqet nga platforma mbi xatframe. -->
-<div class="chat-area" aria-hidden="true"></div>
-
-
-
-    <!-- DJATHTAS -->
-    <div class="right-panel">
-
-        <section id="songs-panel" hidden>
-            <h2>♫ Këngët e NAKI-t</h2>
-            <p id="song-help" hidden>Shtyp YouTube sipër. Brenda xat, kopjo adresën që shfaqet te fusha e kërkimit dhe hape në një skedë të re.</p>
-            <ol class="track-list" id="track-list"></ol>
-        </section>
-        <section id="smilies-panel">
-        <h2>😎 Smilies</h2>
-
-        <div class="smiles">
-
-            <div class="smile">
-                <div class="emoji">❤️</div>
-                <span>Dashuri</span>
-            </div>
-
-            <div class="smile">
-                <div class="emoji">😂</div>
-                <span>Qeshje</span>
-            </div>
-
-            <div class="smile">
-                <div class="emoji">🔥</div>
-                <span>Fire</span>
-            </div>
-
-            <div class="smile">
-                <div class="emoji">👑</div>
-                <span>King</span>
-            </div>
-
-            <div class="smile">
-                <div class="emoji">🎶</div>
-                <span>Muzikë</span>
-            </div>
-
-            <div class="smile">
-                <div class="emoji">🥳</div>
-                <span>Party</span>
-            </div>
-
-        </div>
-
-        </section>
-    </div>
-
-
-    <!-- POSHTË -->
-    <div class="footer">
-
-        <b>EjaChat</b>
-        &nbsp; • &nbsp;
-
-        RadioDeçani
-        &nbsp; • &nbsp;
-
-        www.radiodeqani.com
-        &nbsp; • &nbsp;
-
-        +43 660 321 0770
-
-    </div>
-
-</div>
-
+<main>
+<h1>Këngët e NAKI-t</h1>
+<input id="search" type="search" aria-label="Kërko këngë" placeholder="Kërko këngë…">
+<section id="player" hidden>
+<iframe id="video" title="Player i këngëve të NAKI-t" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<a id="youtube" target="_blank" rel="noopener">Hape në YouTube</a>
+</section>
+<ul id="songs">
+<li><button type="button" data-video="lkNQxHUrVjw">NAKI – SHPRESA Në çdo jetë të zgjedh ty</button></li>
+<li><button type="button" data-video="cRYR5UEz4Ug">Naki - O Shpirt i Jem</button></li>
+<li><button type="button" data-video="X0n0Spl61XA">NAKI - MOS MË KËRKO MË (Baladë Dashurie Duet) 💔 Official Audio</button></li>
+<li><button type="button" data-video="Jm_4BtIKL5o">NAKI – SHPRESA  | Ti je gjithë jeta ime</button></li>
+<li><button type="button" data-video="UU_bBg9wyzc">NAKI – SONTE NATA ËSHTË E JONA</button></li>
+<li><button type="button" data-video="3imm7yuf5fw">NAKI – O Zemra Jem, A Ke Ma Fuqi</button></li>
+<li><button type="button" data-video="hu1EkcAotuk">NAKI – NJË ZEMËR, NJË FLAMUR</button></li>
+<li><button type="button" data-video="HPNbcaUBjos">NAKI – MOS M’PYET SA TË DUA</button></li>
+<li><button type="button" data-video="plbUyOjbhqg">NAKI – KUR JE TI AFËR MEJE</button></li>
+<li><button type="button" data-video="xaoaqQw3vkk">NAKI – Edhe Një Jetë Me Ty ❤️ (Pjesa 3)</button></li>
+<li><button type="button" data-video="EqARmuDCGUc">NAKI – Zemra Digjet Veç Për Ty</button></li>
+<li><button type="button" data-video="CEP7am6g2pM">NAKI — U Largova, Po S&#x27;Të Harrova</button></li>
+<li><button type="button" data-video="tcO1mRMTazM">NAKI — Zemra S’Po Më Lëshon</button></li>
+<li><button type="button" data-video="0ZettNt6Bug">NAKI — Ti Je Arsyeja</button></li>
+<li><button type="button" data-video="msn_Wpo2gko">NAKI — Edhe Kur S&#x27;Flasim, Të Du</button></li>
+<li><button type="button" data-video="NnyWroCSwRE">NAKI — A T’VI TË PËRQAFOJ</button></li>
+<li><button type="button" data-video="ODk66mWMzg4">NAKI — Veç Ti E Ke Vendin Në Zemrën Time</button></li>
+<li><button type="button" data-video="ITY7ODzIoEA">NAKI — Edhe Kur Zihemi, Prapë Të Dua</button></li>
+<li><button type="button" data-video="lfD7poofDq8">NAKI — Oj Pejane, Ti Je Bomba!</button></li>
+<li><button type="button" data-video="JgmF88Yle2I">NAKI — Ti Mbete Dje, Unë Jetoj Për Nesër</button></li>
+<li><button type="button" data-video="I5aLKoBGm6c">NAKI — S&#x27;Më Ndal Kush</button></li>
+<li><button type="button" data-video="Bcm8u4llAa8">NAKI — Oj Ish Dashni, S&#x27;Jam Ma Për Ty</button></li>
+<li><button type="button" data-video="7otlzCH7lRk">NAKI — Mos Ma Luaj Zemrën</button></li>
+<li><button type="button" data-video="cJvjAQPSnQ4">NAKI — Ti Je Faji Ma I Bukur</button></li>
+<li><button type="button" data-video="WVxutQ5zF5A">NAKI — Historia e Vajzës Që U Vodh Në Tiranë | Versioni NAKI 2026</button></li>
+<li><button type="button" data-video="z-LC8n0GLZk">NAKI — Oj Gocë Shqiptare, Çka Më Bone</button></li>
+<li><button type="button" data-video="S1SdFMXGfc4">NAKI — Xhelozia Të Plak Para Kohe</button></li>
+<li><button type="button" data-video="9ammPYUMlaE">NAKI — Oj Pejane, Çka Më Bone</button></li>
+<li><button type="button" data-video="CFDIVrEgpOc">NAKI — Ma Mësove Lumturinë, Pastaj Ike</button></li>
+<li><button type="button" data-video="tvOxVG4l9CE">NAKI — A Të Ra Ndonjëherë Malli Për Mu</button></li>
+<li><button type="button" data-video="LkNjSY65nAs">NAKI — Me Ty U Bë Jeta Dritë</button></li>
+<li><button type="button" data-video="H3DEg2opZUg">NAKI — Dy Vite Në Zemrën Time</button></li>
+<li><button type="button" data-video="xsNU_rSXSgc">NAKI — S’Je Tipi Jem</button></li>
+<li><button type="button" data-video="2xF0XM47TIU">NAKI — Zemra S’Më Lë Me U Nda</button></li>
+<li><button type="button" data-video="6rFOFoXhVNY">NAKI — Mos Ma Shkel Patiken</button></li>
+<li><button type="button" data-video="RHWdEwWOoZ4">NAKI — Mos Ma Bo Syn</button></li>
+<li><button type="button" data-video="J79w4jtH1yY">NAKI — Kujt T’i Them Natën E Mirë</button></li>
+<li><button type="button" data-video="VFQ0JISMxj4">NAKI — Të Lashë Zemrën Te Ti</button></li>
+<li><button type="button" data-video="60ovWphD7wU">NAKI — Veç Ti Ma Ndez Zemrën</button></li>
+<li><button type="button" data-video="cvjSHmVSnw8">NAKI — Mos Të Marrsha Ty</button></li>
+<li><button type="button" data-video="3LkbWWNunNs">NAKI — Zëri Yt Më Mbeti Në Mendje</button></li>
+<li><button type="button" data-video="R1x_sQ-_ddw">NAKI — O Syn, O Syn</button></li>
+<li><button type="button" data-video="_LlGFIS6sp0">NAKI — Nata Ju Bo Ditë</button></li>
+<li><button type="button" data-video="88zaltqOpSQ">NAKI — Vetëm Ne Sonte / Nur Wir Zwei Heute Nacht / Just Us Tonight</button></li>
+<li><button type="button" data-video="OIcfN28jTSA">NAKI — Nuse Për Tjetër, Zemra Jem</button></li>
+<li><button type="button" data-video="cf_wyxoVI1M">NAKI — Sonte Dalim Krejt</button></li>
+<li><button type="button" data-video="ml0gAS4XxR8">NAKI — Kur Dalin Shoqet</button></li>
+<li><button type="button" data-video="s8g3SmModcA">NAKI — Sonte Veç Për Inat</button></li>
+<li><button type="button" data-video="Mk4qGrQjoyU">NAKI — Shoku Jem</button></li>
+<li><button type="button" data-video="_rdqb8hX-jc">NAKI — Luaj Zemër</button></li>
+<li><button type="button" data-video="T1cCtiCkzDw">NAKI — Xhamadani Kuq e Zi</button></li>
+<li><button type="button" data-video="OUTJC4UVjK8">NAKI — Ta Dhurova Zemrën</button></li>
+<li><button type="button" data-video="M4JjESDSMkg">NAKI — Tri Lule Për Ty</button></li>
+<li><button type="button" data-video="Un1o_4E5SZA">NAKI — Ndarja Na La Pishman</button></li>
+<li><button type="button" data-video="4FSHChl1Ptc">NAKI — Xhelozia Jote Na Ka Nda</button></li>
+<li><button type="button" data-video="PlK3slLT8XM">NAKI — Online Për Krejt, Veç Për Mu S’Je Ma</button></li>
+<li><button type="button" data-video="eK7brSpPojI">NAKI — Mos M’Shiko Ashtu</button></li>
+<li><button type="button" data-video="s7ezv5Pe-98">NAKI — Sytë E Tu Kanë Faj</button></li>
+<li><button type="button" data-video="WpffTK6zGqE">NAKI — Sonte Zemra S’Ka Frena</button></li>
+<li><button type="button" data-video="dpOf0O-F2GY">NAKI — Sonte Krejt Po Digjet</button></li>
+<li><button type="button" data-video="Gve5sb1tpao">NAKI — Ti Me Shokë, Unë Me Shoqe | Tallava Remix 2026</button></li>
+<li><button type="button" data-video="BlhZaII0wdw">NAKI — Heute Geh Ich Auch Mal Raus | 2026</button></li>
+<li><button type="button" data-video="D_6PYiv6PXw">NAKI — Sonte Rolet Kanë Ndryshu</button></li>
+<li><button type="button" data-video="pkbHCcYSRAs">NAKI — Prapë Po Na Merr Gurbeti</button></li>
+<li><button type="button" data-video="cPH_Vkxrc0M">NAKI — Vajza Nën Dritat e Natës</button></li>
+<li><button type="button" data-video="TQRb2IeeL1Y">NAKI — Hiqe Kravatën | Hip-Hop Dancehall Hit 2026</button></li>
+<li><button type="button" data-video="Qbh-z51Oo9o">NAKI — Zemër Zemër, Sonte S’Fle | Tallava Romantike 2026</button></li>
+<li><button type="button" data-video="-Z9WOSW4Uzs">NAKI — Edhe Nëse M’Hup Kujtesa 💔 | Baladë e Dhimbshme 2026</button></li>
+<li><button type="button" data-video="z5i7Avz0c4k">NAKI — S’Na Lejohet Dashnia</button></li>
+<li><button type="button" data-video="c8zly1blC3Y">NAKI — Dashnia Del Përmbi Krejt</button></li>
+<li><button type="button" data-video="w6Psozg7E0k">NAKI — Te Vendi Ynë Të Kam Pritë</button></li>
+<li><button type="button" data-video="kvtoCT79vSc">NAKI — Da-Da-Dashnia Na Ka Çmend</button></li>
+<li><button type="button" data-video="f4S5l7_EXec">NAKI — Digje Zemrën, Digje Natën | Tallava Hit 2026</button></li>
+<li><button type="button" data-video="lhk7OiBf-mM">NAKI — Eja Po Të Pres Sonte | Baladë e Dhimbshme 2026</button></li>
+<li><button type="button" data-video="GIEn9XiMoYk">NAKI — Xhane Xhane | Tallava Remix 2026</button></li>
+<li><button type="button" data-video="S2nz3CRxrYQ">NAKI — Mos Ma Prek Kujtimin</button></li>
+<li><button type="button" data-video="YZ3gXh7w0bw">NAKI — Kur T’Pashë Me Dashni T’Re</button></li>
+<li><button type="button" data-video="0i6HA49dq5Q">NAKI — Në Zemër Gjithmonë Të Mbaj</button></li>
+<li><button type="button" data-video="yjYBvdBVECc">NAKI — Kur Kcen Shota | Valle shqiptare 2026</button></li>
+<li><button type="button" data-video="j2BeYxxqIh8">NAKI — Kur Ti M’Lëshove Sytë | Tallava Remix 2026</button></li>
+<li><button type="button" data-video="wjv69cjzkIA">NAKI — Mos Qaj Zemra Ime</button></li>
+<li><button type="button" data-video="CWeb8ugXa1s">NAKI — Dy Zemra T’Thyme</button></li>
+<li><button type="button" data-video="K1khu2oYBLo">NAKI — Pa Nënën, Askënd S’e Ke (Official Video 2026)</button></li>
+<li><button type="button" data-video="VDM0pc6_SvE">NAKI — Veç Nji Herë Kthehu</button></li>
+<li><button type="button" data-video="2kwjxr06BR4">NAKI — Sonte Nuk Po Këndoj</button></li>
+<li><button type="button" data-video="asmyByTpFLo">NAKI — Mos m’prekni sonte</button></li>
+<li><button type="button" data-video="a2lCyiYUGYA">NAKI — Mos Ma Prek Plagën</button></li>
+<li><button type="button" data-video="7ZO_-qNLAiM">NAKI – M’Varros Me Zemrën Tande (Official Audio 2026) 💔</button></li>
+<li><button type="button" data-video="o53EJbWmiFw">NAKI – Vdiqa Tu T&#x27;Dasht 💔</button></li>
+<li><button type="button" data-video="1JQB0eOZSd4">NAKI – Në Varrin Tem Eja 💔</button></li>
+<li><button type="button" data-video="SNQBryY4Ch0">NAKI – Mos Më Harro Kur Të Iki 💔</button></li>
+<li><button type="button" data-video="ZdlHxaFwBj4">NAKI – Prapë Te Ti ❤️</button></li>
+<li><button type="button" data-video="QNxEwriM4kc">naki - Kur U Fike Ti</button></li>
+<li><button type="button" data-video="6_UqTntzaXI">NAKI – Sytë e Tu</button></li>
+<li><button type="button" data-video="YDDrC7m5iWM">NAKI – Pse Më Le</button></li>
+<li><button type="button" data-video="gJ4-JtBTUh4">NAKI – Haram</button></li>
+<li><button type="button" data-video="enXhRIUeeCI">NAKI – Nuk Du Lule, Nuk Du Pasuri (New Musical Version)</button></li>
+<li><button type="button" data-video="7Xm13FbtHSk">naki - Nuk Du Lule, Nuk Du Pasuri</button></li>
+<li><button type="button" data-video="bh3fJJNcqSE">naki – M’La N’Errësinë Teme</button></li>
+</ul>
+</main>
 <script>
-const radio = document.querySelector('#radio-live');
-const radioButton = document.querySelector('#radio-toggle');
-const radioError = document.querySelector('#radio-error');
-const songSelect = document.querySelector('#song-select');
-const selectedSong = document.querySelector('#selected-song');
-const songsButton = document.querySelector('#songs-view');
-const smiliesButton = document.querySelector('#smilies-view');
-const songsPanel = document.querySelector('#songs-panel');
-const smiliesPanel = document.querySelector('#smilies-panel');
-const trackList = document.querySelector('#track-list');
-const playSong = document.querySelector('#play-song');
-const songHelp = document.querySelector('#song-help');
-const insideXat = window.self !== window.top;
-let showingVideoLink = false;
-const search = document.querySelector('#frame-search');
-const previous = document.querySelector('#previous-track');
-const next = document.querySelector('#next-track');
-const smileCards = smiliesPanel.querySelectorAll('.smile');
+const search = document.querySelector('#search');
+const songs = document.querySelector('#songs');
+const player = document.querySelector('#player');
+const video = document.querySelector('#video');
+const youtube = document.querySelector('#youtube');
+let active;
 
-function filterPanels() {
+search.addEventListener('input', () => {
     const query = search.value.trim().toLocaleLowerCase('sq');
-    const items = songsPanel.hidden ? smileCards : trackList.children;
-    for (const item of items) {
+    for (const item of songs.children) {
         item.hidden = !item.textContent.toLocaleLowerCase('sq').includes(query);
     }
-}
-
-for (const option of songSelect.options) {
-    const item = document.createElement('li');
-    item.textContent = option.textContent;
-    trackList.append(item);
-}
-
-function showSongs(show) {
-    songsButton.setAttribute('aria-pressed', String(show));
-    smiliesButton.setAttribute('aria-pressed', String(!show));
-    songSelect.hidden = !show;
-    playSong.hidden = !show;
-    previous.hidden = !show;
-    next.hidden = !show;
-    songsPanel.hidden = !show;
-    smiliesPanel.hidden = show;
-    showingVideoLink = false;
-    search.readOnly = false;
-    songHelp.hidden = !show || !insideXat;
-    search.value = '';
-    search.placeholder = show ? 'Kërko këngë…' : 'Kërko emoji…';
-    filterPanels();
-}
-
-function updateSelectedSong() {
-    selectedSong.textContent = songSelect.value;
-    for (const [index, item] of Array.from(trackList.children).entries()) {
-        item.setAttribute('aria-current', String(index === songSelect.selectedIndex));
-    }
-}
-
-songsButton.addEventListener('click', () => showSongs(true));
-smiliesButton.addEventListener('click', () => showSongs(false));
-
-function updateRadioButton() {
-    radioButton.textContent = radio.paused ? '▶ RadioDeçani' : '⏸ RadioDeçani';
-    radioButton.setAttribute('aria-pressed', String(!radio.paused));
-}
-
-radio.addEventListener('play', updateRadioButton);
-radio.addEventListener('pause', updateRadioButton);
-radioButton.addEventListener('click', async () => {
-    radioError.hidden = true;
-    if (!radio.paused) {
-        radio.pause();
-        return;
-    }
-    try {
-        await radio.play();
-    } catch (error) {
-        if (error.name !== 'AbortError') radioError.hidden = false;
-        updateRadioButton();
-    }
 });
-function stepTrack(direction) {
-    const total = songSelect.options.length;
-    songSelect.selectedIndex = (songSelect.selectedIndex + direction + total) % total;
-    updateSelectedSong();
-}
 
-previous.addEventListener('click', () => stepTrack(-1));
-next.addEventListener('click', () => stepTrack(1));
-search.addEventListener('input', filterPanels);
-function showVideoLink() {
-    const id = songSelect.selectedOptions[0].dataset.videoId;
-    const url = 'https://www.youtube.com/watch?v=' + id;
-    if (!insideXat) {
-        window.open(url, '_blank', 'noopener');
-        return;
-    }
-    showingVideoLink = true;
-    search.readOnly = true;
-    search.value = url;
-    search.focus();
-    search.select();
-    songHelp.hidden = false;
-}
-
-playSong.addEventListener('click', showVideoLink);
-songSelect.addEventListener('change', () => {
-    updateSelectedSong();
-    if (showingVideoLink) showVideoLink();
+songs.addEventListener('click', (event) => {
+    const button = event.target.closest('button[data-video]');
+    if (!button) return;
+    active?.removeAttribute('aria-pressed');
+    active = button;
+    active.setAttribute('aria-pressed', 'true');
+    const id = button.dataset.video;
+    video.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&playsinline=1';
+    youtube.href = 'https://www.youtube.com/watch?v=' + id;
+    player.hidden = false;
 });
-updateSelectedSong();
 </script>
-</body>
 </html>
