@@ -178,9 +178,7 @@ body{
 }
 
 .song-title{
-    display:block;
-    color:inherit;
-    text-decoration:underline;
+
     margin-top:6px;
     font-weight:bold;
     font-size:15px;
@@ -363,10 +361,21 @@ body{
     }
 }
 
+.quick-controls{position:fixed;top:72px;left:8px;z-index:10;display:flex;gap:6px;max-width:calc(100% - 16px)}
+.quick-controls button{border:1px solid #536a9d;border-radius:6px;background:#10254d;color:#fff;padding:3px 8px;line-height:18px;cursor:pointer}
+.quick-controls output{color:#fff;background:#10254d;border-radius:6px;padding:3px 8px;font-size:12px}
 </style>
 </head>
 
 <body>
+
+<div class="quick-controls" aria-label="Radio dhe këngët">
+    <button id="radio-toggle" type="button" aria-pressed="false">▶ RadioDeçani</button>
+    <button id="song-toggle" type="button" aria-expanded="false" aria-controls="song-info">♫ Kënga</button>
+    <output id="song-info" hidden>NAKI · Veç Ti Ma Ndez Zemrën</output>
+    <output id="radio-error" hidden>Radioja nuk u lidh. Provo përsëri.</output>
+</div>
+<audio id="radio-live" preload="none" src="https://mars.streamerr.co/radiodeqani/stream"></audio>
 
 <div class="frame">
 
@@ -414,11 +423,11 @@ body{
 
             <small>Këngë e zgjedhur</small>
 
-            <a class="song-title" href="https://www.youtube.com/results?search_query=NAKI+Vec+Ti+Ma+Ndez+Zemren" target="_blank" rel="noopener">
+            <div class="song-title">
                 NAKI
                 <br>
                 Veç Ti Ma Ndez Zemrën
-            </a>
+            </div>
 
             <small>
                 Official Song 2026
@@ -426,12 +435,7 @@ body{
 
         </div>
 
-        <audio class="radio-player" controls preload="none" aria-label="RadioDeçani Live">
-            <source src="https://mars.streamerr.co/radiodeqani/stream" type="audio/mpeg">
-        </audio>
-        <a class="radio-button" href="https://radiodeqani.com/" target="_blank" rel="noopener">
-            Hap RadioDeçani
-        </a>
+        
 
     </div>
 
@@ -502,5 +506,37 @@ body{
 
 </div>
 
+<script>
+const radio = document.querySelector('#radio-live');
+const radioButton = document.querySelector('#radio-toggle');
+const radioError = document.querySelector('#radio-error');
+const songButton = document.querySelector('#song-toggle');
+const songInfo = document.querySelector('#song-info');
+
+function updateRadioButton() {
+    radioButton.textContent = radio.paused ? '▶ RadioDeçani' : '⏸ RadioDeçani';
+    radioButton.setAttribute('aria-pressed', String(!radio.paused));
+}
+
+radio.addEventListener('play', updateRadioButton);
+radio.addEventListener('pause', updateRadioButton);
+radioButton.addEventListener('click', async () => {
+    radioError.hidden = true;
+    if (!radio.paused) {
+        radio.pause();
+        return;
+    }
+    try {
+        await radio.play();
+    } catch (error) {
+        if (error.name !== 'AbortError') radioError.hidden = false;
+        updateRadioButton();
+    }
+});
+songButton.addEventListener('click', () => {
+    songInfo.hidden = !songInfo.hidden;
+    songButton.setAttribute('aria-expanded', String(!songInfo.hidden));
+});
+</script>
 </body>
 </html>
