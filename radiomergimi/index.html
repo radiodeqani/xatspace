@@ -46,13 +46,13 @@ h1, h2 { margin: 0 }
 h1 { font-size: clamp(1.25rem, 3vw, 1.5rem) }
 h2 { font-size: 1.15rem }
 .live { color: #ffda84; font-size: .85rem; font-weight: 700 }
-audio { display: block; width: 100%; min-height: 48px }
+.radio-player { display: block; width: 100%; max-width: 400px; height: 200px; border: 0 }
 ul { padding: 0; margin: 8px 0 0; list-style: none }
 li + li { border-top: 1px solid #354969 }
 a { color: #ffde93; text-underline-offset: .2em }
 li a, .stream { display: flex; align-items: center; min-height: 44px }
 .stream { margin-top: 8px }
-a:focus-visible, audio:focus-visible { outline: 2px solid #ffde93; outline-offset: 3px }
+a:focus-visible, .radio-player:focus-visible { outline: 2px solid #ffde93; outline-offset: 3px }
 </style>
 </head>
 <body>
@@ -62,8 +62,11 @@ a:focus-visible, audio:focus-visible { outline: 2px solid #ffde93; outline-offse
             <h1 id="radio-title">Radio Mergimi</h1>
             <span class="live">● LIVE</span>
         </header>
-        <audio controls preload="none" aria-label="Radio Mergimi live"
-               src="https://radio.radiomergimi.com/8114/stream"></audio>
+        <iframe class="radio-player" title="Radio Mergimi Live"
+                scrolling="no" width="400" height="200"
+                src="https://xatradio.com/player/gencff83877258f.html">
+            Shfletuesi yt nuk e mbështet këtë player.
+        </iframe>
         <a class="stream" href="https://radio.radiomergimi.com/cp/widgets/player/single/?p=8114">Hape player-in zyrtar</a>
     </section>
     <section id="contacts-panel" aria-labelledby="contact-title">
