@@ -375,6 +375,7 @@ body{
     max-width:calc(100% - 16px);
 }
 .quick-controls button,
+.quick-controls #play-song,
 .quick-controls select {
     box-sizing:border-box;
     height:21px;
@@ -387,6 +388,7 @@ body{
     cursor:pointer;
 }
 .quick-controls button {white-space:nowrap}
+.quick-controls #play-song {display:inline-flex;align-items:center;text-decoration:none}
 .frame-title {
     position:fixed;
     top:63px;
@@ -402,6 +404,7 @@ body{
     white-space:nowrap;
     pointer-events:none;
 }
+.quick-controls button[aria-expanded="true"],
 .quick-controls button[aria-pressed="true"] {background:#e4a900;color:#071237}
 .quick-controls [hidden], .right-panel [hidden] {display:none!important}
 .track-list {margin:14px 0 0;padding-left:22px;line-height:1.55}
@@ -459,6 +462,66 @@ body{
     line-height:1.3;
 }
 #track-list {max-height:270px;overflow-y:auto}
+
+/* Faqja e hapur direkt, jashtë sfondit xatframe. */
+.standalone .frame {
+    width:min(1320px, 100%);
+    height:auto;
+    min-height:0;
+    margin:0 auto;
+    padding:12px;
+    display:grid;
+    grid-template-columns:minmax(0, 1fr);
+    gap:12px;
+}
+.standalone .frame-title,
+.standalone .quick-controls {
+    position:static;
+    transform:none;
+    width:min(1320px, 100%);
+    max-width:none;
+    margin:0 auto;
+    padding:12px;
+}
+.standalone .frame-title {text-align:center; font-size:clamp(16px, 5vw, 22px)}
+.standalone .quick-controls {justify-content:center; flex-wrap:wrap; gap:8px}
+.standalone .quick-controls button,
+.standalone .quick-controls #play-song {height:auto; min-height:44px; padding:6px 12px; font-size:14px}
+.standalone #song-select,
+.standalone #song-url {
+    margin:0;
+    width:100%;
+    max-width:100%;
+    height:44px;
+    padding:0 10px;
+    font-size:16px;
+}
+.standalone .quick-controls output {position:static; flex-basis:100%; padding:8px}
+.standalone .left-panel,
+.standalone .right-panel,
+.standalone .chat-area,
+.standalone .footer {
+    position:static;
+    display:block;
+    width:auto;
+    height:auto;
+}
+.standalone .left-panel {order:0}
+.standalone .chat-area {order:2; pointer-events:auto; overflow:hidden}
+.standalone .right-panel {order:1}
+.standalone .footer {order:3}
+.standalone .chat-area iframe {display:block; width:100%; height:520px; border:0}
+.standalone #track-list a,
+.standalone .selected-youtube {display:block; padding:10px 0; overflow-wrap:anywhere}
+@media (min-width:1100px) {
+    .standalone .frame {grid-template-columns:235px minmax(0, 1fr)}
+    .standalone .frame:has(#catalog-panel:not([hidden])) {
+        grid-template-columns:235px minmax(0, 1fr) 275px;
+    }
+    .standalone .chat-area {grid-column:2; grid-row:1}
+    .standalone .right-panel {grid-column:3; grid-row:1}
+    .standalone .footer {grid-column:1 / -1}
+}
 </style>
 </head>
 
@@ -468,8 +531,8 @@ body{
 
 <div class="quick-controls" aria-label="Radio dhe këngët">
     <button id="radio-toggle" type="button" aria-pressed="false">▶ RadioDeçani</button>
-    <button id="songs-view" type="button" aria-controls="songs-panel" aria-pressed="false">♫ Këngët</button>
-    <button id="play-song" type="button" hidden>YouTube</button>
+    <button id="songs-view" type="button" aria-controls="songs-panel" aria-expanded="false">♫ Këngët</button>
+    <a id="play-song" target="_blank" rel="noopener" hidden>YouTube</a>
 
     <button id="previous-track" type="button" aria-label="Kënga e mëparshme" hidden>‹</button>
     <button id="next-track" type="button" aria-label="Kënga tjetër" hidden>›</button>
@@ -625,7 +688,7 @@ body{
 
     
 <!-- Dhoma xat shfaqet nga platforma mbi xatframe. -->
-<div class="chat-area" aria-hidden="true"></div>
+<div class="chat-area" id="chat-area"></div>
 
 
 
@@ -671,6 +734,14 @@ const trackList = document.querySelector('#track-list');
 const playSong = document.querySelector('#play-song');
 const songHelp = document.querySelector('#song-help');
 const insideXat = window.self !== window.top;
+if (!insideXat) {
+    document.body.classList.add('standalone');
+    const chat = document.createElement('iframe');
+    chat.src = 'https://xat.com/embed/chat.php#id=220534788&gn=EjaChat';
+    chat.title = 'EjaChat · Dhoma e bisedave';
+    chat.allow = 'clipboard-write';
+    document.querySelector('#chat-area').append(chat);
+}
 const selectedYouTube = document.querySelector('#selected-youtube');
 const songUrl = document.querySelector('#song-url');
 const previous = document.querySelector('#previous-track');
@@ -694,7 +765,7 @@ for (const option of songSelect.options) {
 }
 
 function showSongs(show) {
-    songsButton.setAttribute('aria-pressed', String(show));
+    songsButton.setAttribute('aria-expanded', String(show));
     songSelect.hidden = !show;
     playSong.hidden = !show;
     previous.hidden = !show;
@@ -709,6 +780,7 @@ function updateSelectedSong() {
     const option = songSelect.selectedOptions[0];
     selectedSong.textContent = option.textContent;
     selectedYouTube.href = 'https://www.youtube.com/watch?v=' + option.dataset.videoId;
+    playSong.href = selectedYouTube.href;
     songUrl.value = selectedYouTube.href;
     selectedYouTube.textContent = '▶ YouTube · ' + option.textContent;
     for (const [index, item] of Array.from(trackList.children).entries()) {
@@ -757,7 +829,9 @@ songUrl.addEventListener('click', () => songUrl.select());
 selectedYouTube.addEventListener('click', () => {
     if (insideXat) offerCopy();
 });
-playSong.addEventListener('click', () => selectedYouTube.click());
+playSong.addEventListener('click', () => {
+    if (insideXat) offerCopy();
+});
 
 songSelect.addEventListener('change', () => {
     updateSelectedSong();
