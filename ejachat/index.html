@@ -370,7 +370,8 @@ body{
     display:flex;
     align-items:center;
     gap:8px;
-    width:max-content;
+    padding:0 12px;
+    width:1320px;
     max-width:calc(100% - 16px);
 }
 .quick-controls button,
@@ -396,7 +397,24 @@ body{
     .quick-controls button,.quick-controls select {font-size:11px;padding:0 3px}
     .quick-controls select {width:105px}
 }
-.quick-controls select {width:225px;min-width:0}
+.quick-controls select {width:205px;min-width:0}
+.quick-controls input {
+    margin-left:auto;
+    width:220px;
+    min-width:60px;
+    height:23px;
+    border:1px solid #d6a53a;
+    border-radius:5px;
+    background:#10254d;
+    color:white;
+    padding:0 8px;
+}
+.quick-controls input::placeholder {color:#ced9f3}
+@media (max-width:680px) {
+    .quick-controls {gap:3px;padding:0 4px}
+    .quick-controls select {width:95px}
+    .quick-controls input {width:85px}
+}
 .quick-controls output {
     position:absolute;
     top:100%;
@@ -422,6 +440,9 @@ body{
         <option value="O Shpirti i Jem">O Shpirti i Jem</option>
         <option value="SHPRESA – Në çdo jetë të zgjedh ty">SHPRESA – Në çdo jetë të zgjedh ty</option>
     </select>
+    <button id="previous-track" type="button" aria-label="Kënga e mëparshme" hidden>‹</button>
+    <button id="next-track" type="button" aria-label="Kënga tjetër" hidden>›</button>
+    <input id="frame-search" type="search" aria-label="Kërko në panel" placeholder="Kërko emoji…">
     <output id="radio-error" hidden>Radioja nuk u lidh. Provo përsëri.</output>
 </div>
 <audio id="radio-live" preload="none" src="https://mars.streamerr.co/radiodeqani/stream"></audio>
@@ -559,6 +580,18 @@ const smiliesButton = document.querySelector('#smilies-view');
 const songsPanel = document.querySelector('#songs-panel');
 const smiliesPanel = document.querySelector('#smilies-panel');
 const trackList = document.querySelector('#track-list');
+const search = document.querySelector('#frame-search');
+const previous = document.querySelector('#previous-track');
+const next = document.querySelector('#next-track');
+const smileCards = smiliesPanel.querySelectorAll('.smile');
+
+function filterPanels() {
+    const query = search.value.trim().toLocaleLowerCase('sq');
+    const items = songsPanel.hidden ? smileCards : trackList.children;
+    for (const item of items) {
+        item.hidden = !item.textContent.toLocaleLowerCase('sq').includes(query);
+    }
+}
 
 for (const option of songSelect.options) {
     const item = document.createElement('li');
@@ -570,8 +603,13 @@ function showSongs(show) {
     songsButton.setAttribute('aria-pressed', String(show));
     smiliesButton.setAttribute('aria-pressed', String(!show));
     songSelect.hidden = !show;
+    previous.hidden = !show;
+    next.hidden = !show;
     songsPanel.hidden = !show;
     smiliesPanel.hidden = show;
+    search.value = '';
+    search.placeholder = show ? 'Kërko këngë…' : 'Kërko emoji…';
+    filterPanels();
 }
 
 function updateSelectedSong() {
@@ -604,6 +642,15 @@ radioButton.addEventListener('click', async () => {
         updateRadioButton();
     }
 });
+function stepTrack(direction) {
+    const total = songSelect.options.length;
+    songSelect.selectedIndex = (songSelect.selectedIndex + direction + total) % total;
+    updateSelectedSong();
+}
+
+previous.addEventListener('click', () => stepTrack(-1));
+next.addEventListener('click', () => stepTrack(1));
+search.addEventListener('input', filterPanels);
 songSelect.addEventListener('change', updateSelectedSong);
 updateSelectedSong();
 </script>
